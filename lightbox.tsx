@@ -55,7 +55,7 @@ function Modal({ state, close, move }: ModalProps) {
   const cap = typeof item.cap === "object" ? item.cap[lang] : item.cap;
   const fmtDate = (d?: string) => { if (!d) return ""; const [y, m] = d.split("-"); return new Date(+y, +m - 1).toLocaleString("en", { month: "long", year: "numeric" }); };
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-[5vw] bg-[rgba(26,12,23,.93)] backdrop-blur-md" onClick={close}>
+    <div className="on-dark fixed inset-0 z-[100] flex items-center justify-center p-[5vw] bg-[rgba(26,12,23,.93)] backdrop-blur-md" onClick={close}>
       <button onClick={close} aria-label={t.ui.close} className="absolute top-5 end-6 grid h-12 w-12 place-items-center rounded-full text-3xl text-white transition hover:bg-white/10">×</button>
       {state.items.length > 1 && (<>
         <button onClick={(e) => { e.stopPropagation(); move(-1); }} aria-label={t.ui.prev} className="absolute start-[3vw] top-1/2 grid h-14 w-14 -translate-y-1/2 place-items-center rounded-full text-4xl text-white/80 transition hover:bg-white/10 hover:text-white">‹</button>

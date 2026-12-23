@@ -15,7 +15,32 @@
   --ink-bg2: 42 23 38;     /* #2A1726 */
 }
 
-html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+/* Dark theme — paper/ink families invert */
+.dark {
+  color-scheme: dark;
+  --paper: 24 12 22;       /* #180C16 */
+  --paper-2: 37 21 34;     /* #251522 */
+  --paper-3: 52 31 48;     /* #341F30 */
+  --ink: 247 237 231;      /* #F7EDE7 */
+  --ink-2: 208 188 201;    /* #D0BCC9 */
+  --ink-3: 156 131 149;    /* #9C8395 */
+  --ink-bg: 14 6 13;       /* #0E060D */
+  --ink-bg2: 20 10 18;     /* #140A12 */
+}
+/* Surfaces that are always dark (manifesto, work, contact, terminals…) keep
+   the light-theme tokens so their text-paper / bg-ink utilities never flip. */
+.on-dark {
+  --paper: 251 245 241;
+  --paper-2: 244 233 226;
+  --paper-3: 236 219 210;
+  --ink: 42 23 38;
+  --ink-2: 94 67 88;
+  --ink-3: 142 116 136;
+}
+.dark .grain { mix-blend-mode: soft-light; opacity: .28; }
+.dark #constellation { opacity: .3; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 92px; overflow-x: clip; }
 body { @apply bg-paper text-ink font-sans antialiased; line-height: 1.65; overflow-x: hidden; transition: background-color .4s var(--ease), color .4s var(--ease); }
 .font-arabic-root body, html[dir="rtl"] body { @apply font-arabic; }
 ::selection { background: #C7295E; color: #fff; }
@@ -41,7 +66,7 @@ body { @apply bg-paper text-ink font-sans antialiased; line-height: 1.65; overfl
 .hatch { height: 30px; background-image: repeating-linear-gradient(135deg, rgb(var(--ink-3) / .55), rgb(var(--ink-3) / .55) 1.5px, transparent 1.5px, transparent 9px); }
 .slashes { font-family: 'JetBrains Mono', monospace; letter-spacing: .35em; color: rgb(var(--ink-3) / .7); user-select: none; }
 
-.marquee { -webkit-mask-image: linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); mask-image: linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); }
+.marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); mask-image: linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); }
 .marquee-track { display: flex; width: max-content; animation: scrollx 48s linear infinite; }
 .marquee-track.rev { animation-direction: reverse; }
 .marquee-track.fast { animation-duration: 32s; }

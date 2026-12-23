@@ -11,7 +11,7 @@ export default function Work() {
   const [active, setActive] = useState(-1); // none open by default; -1 = collapsed
 
   return (
-    <section id="work" className="bg-ink-bg text-paper">
+    <section id="work" className="on-dark bg-ink-bg text-paper">
       <div className="mx-auto max-w-container px-5 py-20 sm:px-8 lg:px-[72px] lg:py-32">
         <SectionHead index={t.work.index} kicker={t.work.kicker} meta={`${projects.length} projects`} light />
         <Reveal as="h2" className="mb-12 font-display text-[clamp(30px,5vw,62px)] font-bold leading-[1.02] tracking-[-.025em] text-paper lg:mb-16">
@@ -28,7 +28,7 @@ export default function Work() {
                 <button
                   onClick={() => setActive(open ? -1 : i)}
                   aria-expanded={open}
-                  className={`group flex w-full items-center gap-5 py-4 text-start transition ${
+                  className={`group flex w-full items-center gap-5 py-4 text-start transition-all duration-300 hover:ps-2 ${
                     open ? "text-paper" : "text-paper/55 hover:text-paper/85"
                   }`}
                 >
@@ -38,6 +38,7 @@ export default function Work() {
                   <span className="flex-1 font-display text-[clamp(17px,2vw,24px)] font-bold leading-tight tracking-[-.01em]">
                     {proj.h[lang]}
                   </span>
+                  <span className={`hidden max-w-[26ch] truncate font-mono text-[11px] uppercase tracking-[.1em] lg:block ${isAward ? "text-terracotta" : "text-paper/35"}`}>{proj.cat[lang]}</span>
                   <span className="hidden font-mono text-[11px] text-ochre sm:block">{proj.year}</span>
                   <span className={`transition ${open ? "rotate-90 text-terracotta" : "text-paper/30 group-hover:translate-x-1"}`} aria-hidden="true">→</span>
                 </button>

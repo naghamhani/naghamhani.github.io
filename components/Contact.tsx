@@ -7,7 +7,7 @@ export default function Contact() {
   const { t, isAr } = useI18n();
   const [pre, em] = t.contact.title;
   return (
-    <section id="contact" className="bg-ink-bg text-paper">
+    <section id="contact" className="on-dark bg-ink-bg text-paper">
       <div className="mx-auto max-w-container px-5 pt-20 sm:px-8 lg:px-[72px] lg:pt-32">
         <SectionHead index={t.contact.index} kicker={t.contact.kicker} meta="Open to work" light />
       </div>

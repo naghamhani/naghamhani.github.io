@@ -56,7 +56,7 @@ export default function Manifesto() {
       ref={ref}
       id="manifesto"
       aria-label="Manifesto"
-      className="flex items-center bg-ink-bg text-paper"
+      className="on-dark flex items-center bg-ink-bg text-paper"
     >
       <div className="mx-auto w-full max-w-[1700px] px-6 py-20 sm:px-10 lg:px-16 lg:py-24">
         <p className="font-sans text-[clamp(28px,5.4vw,72px)] font-[300] leading-[1.07] tracking-[-.03em]">

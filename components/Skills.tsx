@@ -72,7 +72,7 @@ function Terminal() {
   const color: Record<LineKind, string> = { cmd: "text-ochre", ok: "text-paper", out: "text-paper/80", dim: "text-paper/45" };
 
   return (
-    <div ref={ref} className="overflow-hidden rounded-2xl border border-ink/30 bg-ink shadow-[0_40px_70px_-44px_rgba(0,0,0,.7)]">
+    <div ref={ref} className="on-dark overflow-hidden rounded-2xl border border-paper/10 bg-ink shadow-[0_40px_70px_-44px_rgba(0,0,0,.7)]">
       <div className="flex items-center gap-2 border-b border-paper/10 px-4 py-3">
         <span className="h-3 w-3 rounded-full bg-terracotta" />
         <span className="h-3 w-3 rounded-full bg-ochre" />

@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useContext, useEffect, useState, useCallback, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, useCallback, type ReactNode } from "react";
 
 type Theme = "light" | "dark";
 
@@ -14,6 +14,7 @@ const ThemeCtx = createContext<ThemeContextValue | null>(null);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>("light");
+  const synced = useRef(false);
 
   // Sync initial state from the class the pre-paint script already applied.
   useEffect(() => {
@@ -21,6 +22,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
+    // Skip the very first run: the state hasn't been synced from the DOM yet.
+    if (!synced.current) { synced.current = true; return; }
     document.documentElement.classList.toggle("dark", theme === "dark");
     try { localStorage.setItem("theme", theme); } catch (e) {}
   }, [theme]);

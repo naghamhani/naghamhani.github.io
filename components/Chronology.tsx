@@ -32,14 +32,6 @@ const HONORS = [
   { h: "WikiGap Certificate & UN Women Recognition", org: "UN Women × Swedish Ministry for Foreign Affairs", date: "2021 — 2022", p: "Recognized for technical translation contributions to Wikipedia.", chips: ["Impact"] },
 ];
 
-function Slashes() {
-  return (
-    <div className="my-7 flex items-center justify-center" aria-hidden="true">
-      <span className="slashes text-[15px]">/////////////////////////</span>
-    </div>
-  );
-}
-
 interface ChronoEntry {
   h: string;
   org: string;
@@ -50,23 +42,25 @@ interface ChronoEntry {
 
 function Entry({ item, accent }: { item: ChronoEntry; accent: boolean }) {
   return (
-    <Reveal>
-      <div className="text-center">
-        <span
-          className={`pixel-head inline-block rounded px-2.5 py-1 text-[10px] ${
-            accent ? "bg-terracotta/12 text-terracotta" : "bg-ochre/15 text-ochre"
-          }`}
-          style={accent ? {} : { color: "#E5A23A" }}
-        >
+    <Reveal as="li" className="group relative grid gap-x-8 gap-y-2 pb-10 ps-7 last:pb-0 md:grid-cols-[150px_1fr] md:ps-9">
+      {/* rail dot */}
+      <span
+        aria-hidden="true"
+        className={`absolute -start-[5px] top-[7px] h-[9px] w-[9px] rounded-full ring-4 ring-paper transition-transform duration-300 group-hover:scale-150 ${accent ? "bg-terracotta" : "bg-ochre"}`}
+      />
+      <div>
+        <span className={`pixel-head inline-block whitespace-nowrap rounded px-2.5 py-1 text-[10px] ${accent ? "bg-terracotta/12 text-terracotta" : "bg-ochre/15 text-ochre"}`}>
           {item.date}
         </span>
-        <h3 className="mx-auto mt-4 max-w-[34ch] font-display text-[clamp(20px,2.6vw,30px)] font-bold leading-[1.12] tracking-[-.015em]">
+      </div>
+      <div>
+        <h3 className="max-w-[40ch] font-display text-[clamp(19px,1.9vw,25px)] font-bold leading-[1.15] tracking-[-.015em] transition-colors duration-300 group-hover:text-terracotta">
           {item.h}
         </h3>
-        <p className="mt-2 font-mono text-[12.5px] uppercase tracking-[.08em] text-ink-3">{item.org}</p>
-        {item.p && <p className="mx-auto mt-4 max-w-[58ch] text-[15px] text-ink-2">{item.p}</p>}
+        <p className="mt-1.5 font-mono text-[12px] uppercase tracking-[.08em] text-ink-3">{item.org}</p>
+        {item.p && <p className="mt-3 max-w-[62ch] text-[15px] text-ink-2">{item.p}</p>}
         {item.chips && item.chips.length > 0 && (
-          <ul className="mt-5 flex flex-wrap justify-center gap-2">
+          <ul className="mt-4 flex flex-wrap gap-2">
             {item.chips.map((c: string, i: number) => (
               <li key={i} className="rounded-full border border-ink/15 bg-paper-2 px-3 py-1 font-mono text-[11.5px] text-ink-2">{c}</li>
             ))}
@@ -77,6 +71,27 @@ function Entry({ item, accent }: { item: ChronoEntry; accent: boolean }) {
   );
 }
 
+function Group({ n, label, items, accent }: { n: string; label: string; items: ChronoEntry[]; accent: boolean }) {
+  return (
+    <div className="grid gap-x-12 gap-y-6 border-t border-ink/15 py-10 lg:grid-cols-[minmax(200px,.32fr)_1fr] lg:py-14">
+      <div className="lg:sticky lg:top-28 lg:self-start">
+        <div className="flex items-baseline gap-3">
+          <span className="font-mono text-[13px] text-terracotta">{n}</span>
+          <h3 className="pixel-head text-[12px] text-ink">{label}</h3>
+        </div>
+        <p className="mt-2 font-mono text-[11px] uppercase tracking-[.18em] text-ink-3">
+          {items.length} {items.length === 1 ? "entry" : "entries"}
+        </p>
+      </div>
+      <ol className="border-s border-ink/15">
+        {items.map((e, i) => (
+          <Entry key={i} item={e} accent={accent} />
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 export default function Chronology() {
   const { t } = useI18n();
   const [pre, em] = t.experience.title;
@@ -84,50 +99,15 @@ export default function Chronology() {
     <section id="experience" className="bg-paper">
       <div className="mx-auto max-w-container px-5 py-20 sm:px-8 lg:px-[72px] lg:py-32">
         <SectionHead index={t.experience.index} kicker="Chronology" meta="active since 2021" />
-      </div>
-      <div className="mx-auto w-full max-w-[700px] px-5 pb-20 sm:px-6 lg:pb-32">
-        <Reveal as="h2" className="mb-3 text-center font-display text-[clamp(28px,5vw,56px)] font-bold leading-[1.04] tracking-[-.025em]">
+        <Reveal as="h2" className="max-w-[20ch] font-display text-[clamp(30px,5vw,62px)] font-bold leading-[1.02] tracking-[-.025em]">
           {pre}<em className="italic text-terracotta">{em}</em>
         </Reveal>
-        <Reveal as="p" delay={0.06} className="mx-auto mb-4 max-w-[56ch] text-center text-[15px] text-ink-2">{t.experience.intro}</Reveal>
+        <Reveal as="p" delay={0.06} className="mb-12 mt-4 max-w-[58ch] text-[clamp(15px,1.3vw,18px)] text-ink-2 lg:mb-16">{t.experience.intro}</Reveal>
 
-        <div className="pixel-head mt-12 text-center text-[12px] text-terracotta">— Education —</div>
-        {EDUCATION.map((e, i) => (
-          <div key={i}>
-            <div className="mt-7" />
-            <Entry item={e} accent />
-          </div>
-        ))}
-
-        <Slashes />
-
-        <div className="pixel-head text-center text-[12px] text-terracotta">— Experience —</div>
-        {experience.map((e, i) => (
-          <div key={i}>
-            {i === 0 ? <div className="mt-7" /> : <Slashes />}
-            <Entry item={e} accent={false} />
-          </div>
-        ))}
-
-        <Slashes />
-
-        <div className="pixel-head text-center text-[12px] text-terracotta">— Honors &amp; Awards —</div>
-        {HONORS.map((e, i) => (
-          <div key={i}>
-            {i === 0 ? <div className="mt-7" /> : <Slashes />}
-            <Entry item={e} accent />
-          </div>
-        ))}
-
-        <Slashes />
-
-        <div className="pixel-head text-center text-[12px] text-terracotta">— Scholarships &amp; Fellowships —</div>
-        {SCHOLARSHIPS.map((e, i) => (
-          <div key={i}>
-            {i === 0 ? <div className="mt-7" /> : <Slashes />}
-            <Entry item={e} accent={false} />
-          </div>
-        ))}
+        <Group n="A" label="Experience" items={experience} accent={false} />
+        <Group n="B" label="Education" items={EDUCATION} accent />
+        <Group n="C" label="Honors & Awards" items={HONORS} accent />
+        <Group n="D" label="Scholarships & Fellowships" items={SCHOLARSHIPS} accent={false} />
       </div>
     </section>
   );

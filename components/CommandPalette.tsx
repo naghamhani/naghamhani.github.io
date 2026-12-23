@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useI18n } from "../i18n";
 import { asset } from "../asset";
+import { useTheme } from "../theme";
 
 const LINKS = {
   email: "mailto:naghamhani20@gmail.com",
@@ -20,6 +21,7 @@ interface Command {
 
 export default function CommandPalette() {
   const { t, toggle: toggleLang, isAr } = useI18n();
+  const { isDark, toggle: toggleTheme } = useTheme();
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
   const [sel, setSel] = useState(0);
@@ -30,7 +32,7 @@ export default function CommandPalette() {
   };
 
   const commands: Command[] = useMemo(() => {
-    const navIds = ["about", "skills", "work", "experience", "gallery", "credentials", "contact"];
+    const navIds = ["about", "skills", "work", "experience", "gallery", "credentials", "writing", "contact"];
     const navCmds: Command[] = navIds.map((id) => ({
       group: isAr ? "تنقّل" : "Navigate",
       label: (isAr ? "اذهب إلى " : "Go to ") + ((t.nav as Record<string, string>)[id] || id),
@@ -40,6 +42,7 @@ export default function CommandPalette() {
     }));
     const actions: Command[] = [
       { group: isAr ? "إجراءات" : "Actions", label: isAr ? "أعلى الصفحة" : "Back to top", hint: "↑", kw: "top home hero", run: () => go("top") },
+      { group: isAr ? "إجراءات" : "Actions", label: isDark ? (isAr ? "الوضع الفاتح" : "Switch to light theme") : (isAr ? "الوضع الداكن" : "Switch to dark theme"), hint: isDark ? "☀" : "☾", kw: "theme dark light mode night وضع داكن فاتح", run: toggleTheme },
     ];
     const links: Command[] = [
       { group: isAr ? "روابط" : "Links", label: isAr ? "تنزيل السيرة الذاتية" : "Download résumé", hint: "PDF", kw: "resume cv download سيرة", run: () => { window.open(LINKS.resume, "_blank"); } },
@@ -48,7 +51,7 @@ export default function CommandPalette() {
       { group: isAr ? "روابط" : "Links", label: "GitHub", hint: "↗", kw: "github code", run: () => window.open(LINKS.github, "_blank") },
     ];
     return [...navCmds, ...actions, ...links];
-  }, [t, isAr, toggleLang]);
+  }, [t, isAr, toggleLang, isDark, toggleTheme]);
 
   const filtered = useMemo(() => {
     const s = q.trim().toLowerCase();
@@ -95,7 +98,7 @@ export default function CommandPalette() {
         role="dialog"
         aria-modal="true"
         aria-label={isAr ? "لوحة الأوامر" : "Command palette"}
-        className="w-full max-w-[600px] overflow-hidden rounded-2xl border border-paper/15 bg-ink-bg2 text-paper shadow-[0_50px_90px_-30px_rgba(0,0,0,.8)]"
+        className="on-dark w-full max-w-[600px] overflow-hidden rounded-2xl border border-paper/15 bg-ink-bg2 text-paper shadow-[0_50px_90px_-30px_rgba(0,0,0,.8)]"
         style={{ animation: "cmdkPop .2s var(--ease)" }}
         onKeyDown={onListKey}
       >

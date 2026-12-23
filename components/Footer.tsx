@@ -20,7 +20,7 @@ export default function Footer() {
     return () => clearInterval(id);
   }, []);
   return (
-    <footer className="bg-ink-bg2 text-paper/70">
+    <footer className="on-dark bg-ink-bg2 text-paper/70">
       <div className="mx-auto flex max-w-container flex-wrap items-center justify-between gap-x-8 gap-y-2.5 border-t border-paper/10 px-5 py-8 text-[13px] sm:px-8 lg:px-[72px]">
         <button
           onClick={() => window.dispatchEvent(new Event("cmdk:open"))}
