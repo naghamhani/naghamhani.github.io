@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useI18n } from "../i18n";
+import Band from "./Band";
 
 // Average adult reading pace ≈ 210 wpm ≈ 3.5 words per second.
 const WORDS_PER_SEC = 3.5;
@@ -56,10 +57,11 @@ export default function Manifesto() {
       ref={ref}
       id="manifesto"
       aria-label="Manifesto"
-      className="on-dark flex items-center bg-ink-bg text-paper"
+      className="on-dark cloth-dark text-paper"
     >
-      <div className="mx-auto w-full max-w-[1700px] px-6 py-20 sm:px-10 lg:px-16 lg:py-24">
-        <p className="font-sans text-[clamp(28px,5.4vw,72px)] font-[300] leading-[1.07] tracking-[-.03em]">
+      <Band variant="zigzag" tone="dark" bleed />
+      <div className="wrap py-20 lg:py-28">
+        <p className="font-display text-[clamp(27px,4.3vw,60px)] font-light leading-[1.12] tracking-[-.025em]">
           {words.map((w, i) => {
             const accent = i >= emStart && i <= emEnd;
             const amt = Math.min(Math.max(lit - i, 0), 1);

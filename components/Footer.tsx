@@ -20,8 +20,8 @@ export default function Footer() {
     return () => clearInterval(id);
   }, []);
   return (
-    <footer className="on-dark bg-ink-bg2 text-paper/70">
-      <div className="mx-auto flex max-w-container flex-wrap items-center justify-between gap-x-8 gap-y-2.5 border-t border-paper/10 px-5 py-8 text-[13px] sm:px-8 lg:px-[72px]">
+    <footer className="on-dark cloth-dark text-paper/70">
+      <div className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-2.5 border-t border-paper/10 py-8 text-[13px]">
         <button
           onClick={() => window.dispatchEvent(new Event("cmdk:open"))}
           className="flex items-center gap-2 font-mono text-[12px] text-paper/60 transition hover:text-ochre"

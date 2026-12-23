@@ -5,9 +5,9 @@
 :root {
   --ease: cubic-bezier(.2,.7,.2,1);
   /* Light theme — RGB channels so Tailwind alpha modifiers work */
-  --paper: 251 245 241;   /* #FBF5F1 */
-  --paper-2: 244 233 226;  /* #F4E9E2 */
-  --paper-3: 236 219 210;  /* #ECDBD2 */
+  --paper: 248 242 233;   /* #F8F2E9 linen */
+  --paper-2: 241 232 220;  /* #F1E8DC */
+  --paper-3: 231 218 203;  /* #E7DACB */
   --ink: 42 23 38;         /* #2A1726 */
   --ink-2: 94 67 88;       /* #5E4358 */
   --ink-3: 142 116 136;    /* #8E7488 */
@@ -38,10 +38,12 @@
   --ink-3: 142 116 136;
 }
 .dark .grain { mix-blend-mode: soft-light; opacity: .28; }
-.dark #constellation { opacity: .3; }
 
 html { scroll-behavior: smooth; scroll-padding-top: 92px; overflow-x: clip; }
-body { @apply bg-paper text-ink font-sans antialiased; line-height: 1.65; overflow-x: hidden; transition: background-color .4s var(--ease), color .4s var(--ease); }
+body { @apply bg-paper text-ink font-sans antialiased; line-height: 1.65; overflow-x: hidden;
+  /* the cloth: a faint even-weave grid */
+  background-image: linear-gradient(rgb(var(--ink) / .035) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--ink) / .035) 1px, transparent 1px);
+  background-size: 9px 9px; transition: background-color .4s var(--ease), color .4s var(--ease); }
 .font-arabic-root body, html[dir="rtl"] body { @apply font-arabic; }
 ::selection { background: #C7295E; color: #fff; }
 :focus-visible { outline: 2.5px solid #C7295E; outline-offset: 3px; border-radius: 6px; }
@@ -49,7 +51,6 @@ body { @apply bg-paper text-ink font-sans antialiased; line-height: 1.65; overfl
 .grain { position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: .5; mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E"); }
 
-#constellation { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .4; }
 
 .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
 .reveal.in { opacity: 1; transform: none; }
@@ -58,6 +59,17 @@ body { @apply bg-paper text-ink font-sans antialiased; line-height: 1.65; overfl
 .tw-caret { margin-inline-start: .04em; border-radius: 1px; animation: caretBlink 1.05s steps(1) infinite; }
 .tw-caret[data-done="1"] { animation: caretBlink 1.05s steps(1) infinite; }
 @keyframes caretBlink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+
+/* Shared page column */
+.wrap { @apply mx-auto w-full max-w-container px-5 sm:px-8 lg:px-20; }
+/* Dark cloth: same weave, light threads */
+.cloth-dark { background-color: rgb(var(--ink-bg)); background-image: linear-gradient(rgba(247,237,231,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(247,237,231,.04) 1px, transparent 1px); background-size: 9px 9px; }
+/* Running stitch: a dashed thread, horizontal or vertical */
+.stitch-rule { height: 2px; background-image: repeating-linear-gradient(90deg, currentColor 0 9px, transparent 9px 16px); border-radius: 2px; }
+.stitch-rail { width: 2px; background-image: repeating-linear-gradient(180deg, currentColor 0 9px, transparent 9px 16px); }
+/* Display type: Fraunces, set soft and tight */
+.font-display { font-optical-sizing: auto; font-variation-settings: "SOFT" 50, "WONK" 0; }
+.card { @apply rounded-2xl border border-ink/10 bg-paper/80 backdrop-blur-[2px]; box-shadow: 0 1px 0 rgb(var(--ink) / .04), 0 24px 48px -36px rgb(var(--ink) / .35); }
 
 /* Section-header pixel/bitmap label */
 .pixel-head { font-family: 'Silkscreen', 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .06em; line-height: 1.5; }

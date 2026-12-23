@@ -87,14 +87,14 @@ export default function Writing() {
     []
   );
   return (
-    <section id="writing" className="mx-auto max-w-container px-5 py-20 sm:px-8 lg:px-[72px] lg:py-32">
+    <section id="writing" className="wrap py-20 lg:py-32">
       <SectionHead index={t.writing.index} kicker={t.writing.kicker} meta={`${writings.length} pieces`} />
-      <Reveal as="h2" className="font-display text-[clamp(30px,5vw,62px)] font-bold leading-[1.02] tracking-[-.025em]">{t.writing.title}</Reveal>
+      <Reveal as="h2" className="font-display text-[clamp(32px,4.8vw,66px)] font-medium leading-[1.02] tracking-[-.03em]">{t.writing.title}</Reveal>
       <Reveal as="p" delay={0.08} className="mt-4 max-w-[62ch] text-[clamp(15px,1.3vw,18px)] text-ink-2">{t.writing.intro}</Reveal>
       <div className="mt-10 flex flex-col gap-4">
         {shown.map((w, i) => (
           <Reveal key={w.title.en} delay={(i % 4) * 0.05}>
-            <div className="flex flex-col gap-4 rounded-xl border border-ink/10 bg-paper-2 p-6 transition duration-300 hover:-translate-y-1 hover:shadow-[0_28px_46px_-34px_rgba(42,23,38,.5)] sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-4 card p-6 transition duration-300 hover:-translate-y-1 hover:shadow-[0_28px_46px_-34px_rgba(42,23,38,.5)] sm:flex-row sm:items-center sm:justify-between">
               <span className="flex flex-col gap-1">
                 <strong className="font-display text-[19px] font-medium tracking-[-.01em] text-ink">{w.title[lang]}</strong>
                 <span className="text-[13.5px] text-ink-2">{w.blurb[lang]}</span>

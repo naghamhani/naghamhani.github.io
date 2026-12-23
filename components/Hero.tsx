@@ -1,9 +1,12 @@
 "use client";
+import { useState } from "react";
 import { useI18n } from "../i18n";
 import { asset } from "../asset";
 import { useLightbox } from "../lightbox";
 import Reveal from "./Reveal";
 import Typewriter from "./Typewriter";
+import Stitch from "./Stitch";
+import { medallion } from "../lib/stitches";
 import gallery from "../data/gallery.json";
 
 const strip = gallery.filter((g) => ["award", "experience"].includes(g.cat)).slice(0, 14);
@@ -20,15 +23,15 @@ export default function Hero() {
   const { t, lang } = useI18n();
   const { open } = useLightbox();
   const [pre, em, post] = t.hero.title;
+  const [count, setCount] = useState(0);
   return (
-    <section id="hero" className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden pt-28">
-      <div className="pointer-events-none absolute -inset-[10%] z-0 animate-drift" aria-hidden="true"
-        style={{ background: "radial-gradient(60% 50% at 85% 8%,rgba(229,162,58,.22),transparent 70%),radial-gradient(55% 55% at 8% 95%,rgba(199,41,94,.16),transparent 70%)" }} />
-      <div className="relative z-10 mx-auto w-full max-w-container px-5 sm:px-6 lg:px-10">
-          <Reveal as="p" className="mb-7 inline-flex items-center gap-2.5 font-mono text-[15px] uppercase tracking-[.14em] text-ink-2">
+    <section id="hero" className="relative overflow-hidden pt-28 lg:pt-36">
+      <div className="wrap grid items-center gap-x-14 gap-y-10 lg:grid-cols-[1.25fr_.75fr]">
+        <div>
+          <Reveal as="p" className="mb-6 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[12.5px] uppercase tracking-[.14em] text-ink-2">
             <span className="h-2 w-2 animate-pulse2 rounded-full bg-terracotta" /> {t.hero.eyebrow}
           </Reveal>
-          <h1 className="font-display text-[clamp(48px,8vw,112px)] font-bold leading-[.95] tracking-[-.03em]">
+          <h1 className="font-display text-[clamp(40px,5.3vw,76px)] font-medium leading-[1] tracking-[-.035em]">
             <Typewriter
               className="block"
               replayEvent="hero:replay"
@@ -40,31 +43,38 @@ export default function Hero() {
             />
           </h1>
           <Reveal delay={0.1}>
-            <p className="mt-8 max-w-[60ch] text-[clamp(16px,1.6vw,21px)] text-ink-2">{t.hero.lead}</p>
+            <p className="mt-6 max-w-[64ch] text-[clamp(15px,1.15vw,16.5px)] text-ink-2">{t.hero.lead}</p>
           </Reveal>
-          <Reveal delay={0.15} className="mt-7 flex flex-wrap gap-3">
+          <Reveal delay={0.15} className="mt-8 flex flex-wrap gap-3">
             <a href="#work" className="inline-flex items-center gap-2.5 rounded-full bg-terracotta px-6 py-3 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-terracotta-dk">{t.hero.seeWork} <span aria-hidden="true">↓</span></a>
             <a href="#contact" className="inline-flex items-center gap-2.5 rounded-full border-[1.5px] border-ink px-6 py-3 font-semibold transition hover:bg-ink hover:text-paper">{t.hero.getInTouch}</a>
           </Reveal>
-          <Reveal delay={0.2} as="ul" className="mt-8 flex max-w-[80ch] flex-wrap gap-2.5">
-            {t.hero.proof.map((p, i) => (
-              <li key={i} className={`rounded-full border px-3.5 py-2 font-mono text-[11.5px] transition hover:-translate-y-0.5 ${i === 0 ? "border-terracotta bg-terracotta font-medium text-white shadow-[0_10px_24px_-12px_rgba(199,41,94,.7)]" : "border-ink/15 bg-paper-2 text-ink-2"}`}>{i === 0 ? "🏆 " : ""}{p}</li>
-            ))}
-          </Reveal>
+        </div>
+
+        {/* The pattern: stitched in from the centre out */}
+        <figure className="mx-auto w-full max-w-[320px] sm:max-w-[400px] lg:max-w-[520px]">
+          <Stitch fn={medallion} cols={45} rows={45} duration={3200} delay={1500} onCount={setCount} />
+          <figcaption className="mt-4 flex items-center gap-3 font-pixel text-[10px] uppercase text-ink-3">
+            <span>Fig. 01</span>
+            <span className="stitch-rule flex-1 text-ink/20" aria-hidden="true" />
+            <span>{count ? `${count.toLocaleString("en")} stitches · 3 threads` : "3 threads"}</span>
+          </figcaption>
+        </figure>
       </div>
-      <Reveal delay={0.3} className="mt-10 flex items-center gap-3 px-5 sm:px-6 lg:mt-14 lg:px-10">
-        <span className="font-mono text-[11px] uppercase tracking-[.35em] text-ink-3">Scroll</span>
-        <span className="h-px w-16 animate-pulse bg-terracotta/60" />
-        <span className="text-terracotta">↓</span>
+
+      <Reveal delay={0.2} as="ul" className="wrap mt-12 flex flex-wrap gap-2.5 lg:mt-6">
+        {t.hero.proof.map((p, i) => (
+          <li key={i} className={`rounded-full border px-3.5 py-2 font-mono text-[11.5px] ${i === 0 ? "border-terracotta bg-terracotta font-medium text-white" : "border-ink/15 bg-paper text-ink-2"}`}>{p}</li>
+        ))}
       </Reveal>
-      <Reveal delay={0.25} className="mt-8 lg:mt-10">
-        <div className="marquee overflow-hidden">
+
+      <Reveal delay={0.25} className="mt-8 pb-14 lg:pb-20">
+        <div className="marquee">
           <div className="marquee-track gap-[18px]">
             {[...strip, ...strip].map((g, i) => (
-              <figure key={i} className="group relative aspect-[4/3] w-[clamp(190px,22vw,260px)] flex-none cursor-pointer overflow-hidden rounded-2xl shadow-[0_14px_34px_-22px_rgba(42,23,38,.6)]" onClick={() => open(stripItems, i % strip.length)}>
+              <figure key={i} className="group relative aspect-[4/3] w-[clamp(190px,20vw,250px)] flex-none cursor-pointer overflow-hidden rounded-xl" onClick={() => open(stripItems, i % strip.length)}>
                 <img src={asset(g.src)} alt={g[lang]} loading={i < 6 ? "eager" : "lazy"} className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" />
-                <span className="pointer-events-none absolute inset-0 bg-ink-bg/0 transition duration-500 group-hover:bg-ink-bg/15" />
-                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-bg/80 to-transparent px-3.5 pb-2.5 pt-5 font-mono text-[11px] text-white">
+                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-bg/85 to-transparent px-3.5 pb-2.5 pt-6 font-mono text-[11px] text-white">
                   {g[lang]}{g.date ? <span className="ml-1.5 opacity-70">· {fmtDate(g.date)}</span> : null}
                 </figcaption>
               </figure>

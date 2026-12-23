@@ -26,9 +26,9 @@ export default function Credentials() {
   const visible = expanded ? shown : shown.slice(0, INITIAL);
   const hidden = shown.length - visible.length;
   return (
-    <section id="credentials" className="mx-auto max-w-container px-5 py-20 sm:px-8 lg:px-[72px] lg:py-32">
+    <section id="credentials" className="border-y border-ink/10 bg-paper-2/60"><div className="wrap py-20 lg:py-32">
       <SectionHead index={t.credentials.index} kicker={t.credentials.kicker} meta="88 credentials" />
-      <Reveal as="h2" className="font-display text-[clamp(30px,5vw,62px)] font-bold leading-[1.02] tracking-[-.025em]">{t.credentials.title}</Reveal>
+      <Reveal as="h2" className="font-display text-[clamp(32px,4.8vw,66px)] font-medium leading-[1.02] tracking-[-.03em]">{t.credentials.title}</Reveal>
       <Reveal as="p" delay={0.08} className="mt-4 max-w-[62ch] text-[clamp(15px,1.3vw,18px)] text-ink-2">{t.credentials.intro}</Reveal>
       <div className="my-8 flex flex-wrap items-center gap-2.5">
         {CATS.map((c) => (
@@ -40,7 +40,7 @@ export default function Credentials() {
         {visible.map((c, i) => {
           const cover = c.cover || c.img || "";
           const items = c.set ? c.set : [{ src: c.img, cap: { en: `${c.title.en} — ${c.issuer.en}`, ar: `${c.title.ar} — ${c.issuer.ar}` } }];
-          const cardCls = "group relative flex w-full flex-col overflow-hidden rounded-xl border border-ink/10 bg-paper-2 text-start transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_46px_-34px_rgba(42,23,38,.5)]";
+          const cardCls = "group relative flex w-full flex-col overflow-hidden rounded-xl border border-ink/10 bg-paper text-start transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_46px_-34px_rgba(42,23,38,.5)]";
           const body = (
             <>
               {c.badge && <span className="absolute end-2.5 top-2.5 z-10 grid h-7 min-w-7 place-items-center rounded-full bg-terracotta px-2 font-mono text-[13px] text-white shadow-[0_6px_16px_-6px_rgba(199,41,94,.8)]">{c.badge}</span>}
@@ -65,7 +65,7 @@ export default function Credentials() {
       </div>
       {(hidden > 0 || (expanded && shown.length > INITIAL)) && (
         <div className="relative mt-10 flex justify-center">
-          <span className="absolute inset-x-0 top-1/2 h-px bg-ink/15" aria-hidden="true" />
+          <span className="stitch-rule absolute inset-x-0 top-1/2 text-ink/20" aria-hidden="true" />
           <button
             onClick={() => {
               if (expanded) document.getElementById("credentials")?.scrollIntoView({ behavior: "smooth" });
@@ -79,6 +79,6 @@ export default function Credentials() {
           </button>
         </div>
       )}
-    </section>
+    </div></section>
   );
 }

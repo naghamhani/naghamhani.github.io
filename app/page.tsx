@@ -1,6 +1,7 @@
 "use client";
 import Preloader from "../components/Preloader";
-import Constellation from "../components/Constellation";
+import Thread from "../components/Thread";
+import Band from "../components/Band";
 import Nav from "../components/Nav";
 import CommandPalette from "../components/CommandPalette";
 import Hero from "../components/Hero";
@@ -16,19 +17,11 @@ import Writing from "../components/Writing";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
 
-function Hatch() {
-  return (
-    <div className="mx-auto max-w-container px-5 sm:px-8 lg:px-[72px]">
-      <div className="hatch" aria-hidden="true" />
-    </div>
-  );
-}
-
 export default function Page() {
   return (
     <>
       <Preloader />
-      <Constellation />
+      <Thread />
       <div className="grain" aria-hidden="true" />
       <Nav />
       <CommandPalette />
@@ -40,19 +33,17 @@ export default function Page() {
         <Stats />
         {/* 4 · About (01) */}
         <About />
-        <Hatch />
+        <Band />
         {/* 5 · Skills & tech stack */}
         <Skills />
         {/* 6 · Selected work (02) */}
         <Work />
         {/* 7 · Experience & education (03 / chronology) */}
         <Chronology />
-        <Hatch />
+        <Band variant="zigzag" />
         {/* extras — gallery & credentials archive */}
         <Gallery />
-        <Hatch />
         <Credentials />
-        <Hatch />
         <Writing />
         {/* 8 · Contact (04) */}
         <Contact />
