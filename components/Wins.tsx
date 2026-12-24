@@ -22,11 +22,11 @@ export default function Wins() {
   return (
     <section id="work" className="bg-pink py-20 lg:py-28">
       <div className="wrap">
-        <Head tag="The wins" tone="bg-sun" note="four podiums, one obsession: tech that helps people">{t.work.title[0]}{t.work.title[1]}</Head>
+        <Head tag="The wins" tone="bg-sun" note="four podiums so far, and I am still counting">{t.work.title[0]}{t.work.title[1]}</Head>
         <div className="grid gap-x-7 gap-y-10 sm:grid-cols-2">
           {wins.map((p, i) => (
-            <Reveal as="article" key={p.h.en} delay={i * 0.06} className={`pop lift relative bg-white p-3.5 ${p.tilt}`}>
-              <span className={`absolute -right-4 -top-6 z-10 grid h-[88px] w-[88px] rotate-12 place-items-center rounded-full border-[2.5px] border-ink font-display text-[27px] font-black shadow-[4px_4px_0_rgb(var(--ink))] ${p.badge}`}>{p.place}</span>
+            <Reveal as="article" key={p.h.en} data-fx={i % 2 ? "right" : "left"} delay={(i % 2) * 0.08} className={`pop lift relative bg-white p-3.5 ${p.tilt}`}>
+              <span className={`absolute -right-4 -top-6 z-10 grid transition duration-300 hover:rotate-[-8deg] hover:scale-110 h-[88px] w-[88px] rotate-12 place-items-center rounded-full border-[2.5px] border-ink font-display text-[27px] font-black shadow-[4px_4px_0_rgb(var(--ink))] ${p.badge}`}>{p.place}</span>
               <button type="button" onClick={() => open(wins.map((w) => ({ src: w.img, cap: w.h })), i)} className="block w-full overflow-hidden rounded-[14px] border-2 border-ink" aria-label={`Open photo: ${p.h[lang]}`}>
                 <img src={asset(p.img)} alt="" loading="lazy" className="aspect-[16/10] w-full object-cover transition duration-500 hover:scale-105" />
               </button>
@@ -40,14 +40,14 @@ export default function Wins() {
           ))}
         </div>
 
-        <Reveal as="article" className="pop mt-14 grid overflow-hidden bg-ink text-paper md:grid-cols-[.9fr_1.1fr]">
+        <Reveal as="article" data-fx="pop" className="pop mt-14 grid overflow-hidden bg-ink text-paper md:grid-cols-[.9fr_1.1fr]">
           <img src={asset(featured.img)} alt="Nagham presenting her capstone" loading="lazy" className="h-64 w-full object-cover md:h-full" />
           <div className="p-7 sm:p-10">
             <span className="tag rotate-1 bg-lime text-ink !shadow-[3px_3px_0_rgb(var(--paper))]">{t.work.featuredBadge}</span>
             <p className="mt-6 font-mono text-[12px] uppercase tracking-[.14em] text-paper/60">{t.work.featuredKicker}</p>
             <h3 className="mt-2 font-display text-[clamp(26px,3.4vw,44px)] font-black leading-[1.04] tracking-[-.025em]">{t.work.featuredTitle}</h3>
             <p className="mt-4 text-[16px] text-paper/80">{t.work.featuredBody}</p>
-            <p className="note mt-5 text-[26px] text-sun">the project I’m proudest of ♥</p>
+            <p className="note mt-5 text-[26px] text-sun">the project I am proudest of ♥</p>
           </div>
         </Reveal>
       </div>

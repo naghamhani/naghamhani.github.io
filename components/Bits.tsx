@@ -1,12 +1,14 @@
+"use client";
 import type { ReactNode } from "react";
+import Reveal from "./Reveal";
 
 // Section heading: a tilted label sticker, then the big line.
 export function Head({ tag, tone = "bg-sun", children, note }: { tag: string; tone?: string; children: ReactNode; note?: string }) {
   return (
     <div className="mb-10 lg:mb-14">
-      <span className={`tag -rotate-2 ${tone}`}>{tag}</span>
-      <h2 className="mt-5 max-w-[18ch] font-display text-[clamp(34px,5.6vw,76px)] font-black leading-[.98] tracking-[-.03em]">{children}</h2>
-      {note && <p className="note mt-3 text-[clamp(22px,2.4vw,30px)]">{note}</p>}
+      <Reveal as="span" data-fx="pop" className={`tag -rotate-2 ${tone}`}>{tag}</Reveal>
+      <Reveal as="h2" data-fx="left" delay={0.08} className="mt-5 max-w-[18ch] font-display text-[clamp(34px,5.6vw,76px)] font-black leading-[.98] tracking-[-.03em]">{children}</Reveal>
+      {note && <Reveal as="p" delay={0.2} className="note mt-3 text-[clamp(22px,2.4vw,30px)]">{note}</Reveal>}
     </div>
   );
 }

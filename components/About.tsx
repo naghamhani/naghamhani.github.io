@@ -23,7 +23,7 @@ export default function About() {
         <div className="grid gap-10 lg:grid-cols-[1.25fr_.75fr] lg:gap-14">
           <div className="space-y-6">
             {t.about.p.map((p, i) => (
-              <Reveal key={i} delay={i * 0.05} className={`pop relative bg-white p-6 sm:p-7 ${STORY[i].tilt}`}>
+              <Reveal key={i} data-fx="left" delay={i * 0.05} className={`pop relative bg-white p-6 sm:p-7 ${STORY[i].tilt}`}>
                 <span className={`tag absolute -top-4 start-5 ${STORY[i].tone}`}>{i + 1}. {STORY[i].label}</span>
                 <p className="pt-3 text-[16.5px]">{p}</p>
               </Reveal>
@@ -32,7 +32,7 @@ export default function About() {
           <div>
             <div className="grid grid-cols-2 gap-5">
               {t.stats.map((s, i) => (
-                <Reveal key={s.l} delay={i * 0.05} className={`pop lift flex aspect-square flex-col justify-between p-4 sm:p-5 ${STATS[i]} ${i % 2 ? "rotate-2" : "-rotate-2"}`}>
+                <Reveal key={s.l} data-fx="pop" delay={i * 0.08} className={`pop lift flex aspect-square flex-col justify-between p-4 sm:p-5 ${STATS[i]} ${i % 2 ? "rotate-2" : "-rotate-2"}`}>
                   <span className="font-display text-[clamp(38px,5vw,64px)] font-black leading-none tracking-[-.04em]"><CountUp value={s.n} /></span>
                   <span className="text-[14px] font-semibold leading-snug">{s.l}</span>
                 </Reveal>
@@ -42,7 +42,7 @@ export default function About() {
           </div>
         </div>
 
-        <h3 className="mt-20 font-display text-[clamp(26px,3.2vw,42px)] font-black tracking-[-.025em]">Three things I’m <span className="note text-[1.25em]">really</span> good at</h3>
+        <h3 className="mt-20 font-display text-[clamp(26px,3.2vw,42px)] font-black tracking-[-.025em]">Three things I am <span className="note text-[1.25em]">really</span> good at</h3>
         <div className="mt-7 grid gap-6 md:grid-cols-3">
           {t.focus.pillars.map((p, i) => (
             <Reveal key={p.h} delay={i * 0.06} className="pop lift flex flex-col bg-white p-6">

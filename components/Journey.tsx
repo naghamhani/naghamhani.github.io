@@ -5,17 +5,15 @@ import { experience } from "../lib/data";
 import { asset } from "../asset";
 import { Head } from "./Bits";
 
-type Kind = "Role" | "Award" | "Fellowship" | "Education";
-interface Entry { kind: Kind; h: string; org: string; date: string; p?: string; chips?: string[]; year?: number }
+type Kind = "Role" | "Award" | "Fellowship" | "Scholarship" | "Mentorship" | "Education";
+interface Entry { kind: Kind; h: string; org: string; date: string; p?: string; chips?: string[]; year?: number; also?: Kind }
 
 const EDUCATION: Entry[] = [
   { kind: "Education", year: 2025, h: "BSc — Data Science & Artificial Intelligence", org: "Al Hussein Technical University (HTU)", date: "2021 — 2025", p: "Graduated with a 3.66 GPA. Capstone: predicting postpartum depression in SWANA women using big data and machine learning.", chips: ["GPA 3.66", "Capstone: Health ML"] },
 ];
 const SCHOLARSHIPS: Entry[] = [
-  { kind: "Fellowship", h: "9XAI Fellowship", org: "9XAI Program", date: "2026", p: "Selected Fellow leading technical initiatives for public-sector digital transformation and content-generation tools.", chips: ["Fellowship", "Applied AI"] },
-  { kind: "Fellowship", h: "Advanced Data Analytics Fellowship — Honors", org: "Correlation One", date: "2025 — 2026", p: "Completed the intensive data-analytics fellowship, graduating with Honors.", chips: ["Honors", "Data Analytics"] },
-  { kind: "Fellowship", h: "Rania Nimr Abd al-Aal Scholarship", org: "Al Hussein Technical University (HTU)", date: "2023 — 2024", p: "Merit-based scholarship awarded during the Bachelor’s in Data Science & AI.", chips: ["Merit scholarship"] },
-  { kind: "Fellowship", h: "Women in Tech Mentorship Program", org: "Zain Jordan", date: "2025 — 2026", p: "Selected for Zain’s specialized professional development and mentorship program.", chips: ["Mentorship"] },
+  { kind: "Scholarship", h: "Rania Nimr Abd al-Aal Scholarship", org: "Al Hussein Technical University (HTU)", date: "2023 — 2024", p: "Merit-based scholarship awarded during the Bachelor’s in Data Science & AI.", chips: ["Merit scholarship"] },
+  { kind: "Mentorship", year: 2023, h: "Women in Tech Mentorship Program", org: "Zain Jordan", date: "Oct 2022 — Jan 2023", p: "Selected for Zain’s Women in Technology mentorship program, focused on Python and problem solving.", chips: ["Mentorship"] },
 ];
 const HONORS: Entry[] = [
   { kind: "Award", h: "1st Place — Reproductive Health Solutions", org: "Royal Health Awareness Society", date: "May 2026", p: "1st place for an innovative reproductive-healthcare app tracking patient metrics, predicting physiological patterns, and anonymously aggregating crowdsourced data to close research gaps.", chips: ["1st Place", "HealthTech"] },
@@ -29,8 +27,10 @@ const HONORS: Entry[] = [
 ];
 
 const yearOf = (e: Entry) => e.year ?? +(e.date.match(/\d{4}/) || ["0"])[0];
-const ORDER: Kind[] = ["Award", "Role", "Fellowship", "Education"];
-const ALL: Entry[] = [...experience.map((e) => ({ ...e, kind: "Role" as Kind })), ...EDUCATION, ...HONORS, ...SCHOLARSHIPS];
+const ORDER: Kind[] = ["Award", "Role", "Fellowship", "Scholarship", "Mentorship", "Education"];
+// Roles that were also fellowships carry both tags in one box.
+const alsoFellow = (h: string) => /Fellow/.test(h);
+const ALL: Entry[] = [...experience.filter((e) => !/^Mentee/.test(e.h)).map((e) => ({ ...e, kind: "Role" as Kind, also: alsoFellow(e.h) ? ("Fellowship" as Kind) : undefined })), ...EDUCATION, ...HONORS, ...SCHOLARSHIPS];
 
 // One photo and one line per year.
 const YEARS: { y: number; img: string; line: string }[] = [
@@ -46,8 +46,8 @@ const GROUPS = YEARS.map((g) => ({
   items: ALL.filter((e) => yearOf(e) === g.y).sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind)),
 })).filter((g) => g.items.length);
 
-const BADGE: Record<Kind, string> = { Award: "bg-sun", Role: "bg-lime", Fellowship: "bg-pink", Education: "bg-grape" };
-const ICON: Record<Kind, string> = { Award: "🏆", Role: "💼", Fellowship: "✨", Education: "🎓" };
+const BADGE: Record<Kind, string> = { Award: "bg-sun", Role: "bg-lime", Fellowship: "bg-pink", Scholarship: "bg-orange", Mentorship: "bg-mint", Education: "bg-grape" };
+const ICON: Record<Kind, string> = { Award: "🏆", Role: "💼", Fellowship: "✨", Scholarship: "🎒", Mentorship: "🤝", Education: "🎓" };
 
 // Pick a year; its photo and everything that happened in it show up.
 export default function Journey() {
@@ -77,7 +77,9 @@ export default function Journey() {
             {g.items.map((e, k) => (
               <li key={e.h} style={{ animationDelay: `${k * 50}ms` }} className="pop-sm fade-up flex flex-col bg-white p-5">
                 <p className="flex flex-wrap items-center gap-2 font-mono text-[11.5px] font-medium uppercase tracking-[.08em] text-ink-2">
-                  <span className={`rounded-full border-2 border-ink px-2.5 py-0.5 font-display text-[11.5px] font-extrabold tracking-normal text-ink ${BADGE[e.kind]}`}>{ICON[e.kind]} {e.kind}</span>{e.date}
+                  <span className={`rounded-full border-2 border-ink px-2.5 py-0.5 font-display text-[11.5px] font-extrabold tracking-normal text-ink ${BADGE[e.kind]}`}>{ICON[e.kind]} {e.kind}</span>
+                  {e.also && <span className={`rounded-full border-2 border-ink px-2.5 py-0.5 font-display text-[11.5px] font-extrabold tracking-normal text-ink ${BADGE[e.also]}`}>{ICON[e.also]} {e.also}</span>}
+                  {e.date}
                 </p>
                 <h3 className="mt-3 font-display text-[19px] font-black leading-[1.15] tracking-[-.015em]">{e.h}</h3>
                 <p className="mt-1 text-[13.5px] font-semibold text-ink-2">{e.org}</p>

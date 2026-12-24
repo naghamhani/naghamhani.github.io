@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CHAPTERS } from "../chapters";
 
 const MAIN = ["work", "about", "experience", "projects", "gallery"];
@@ -8,6 +8,13 @@ const LINKS = CHAPTERS.filter((c) => MAIN.includes(c.id));
 // A floating pill. On phones the links fold into a drop-down card.
 export default function Nav() {
   const [open, setOpen] = useState(false);
+  const bar = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const on = () => { const max = document.documentElement.scrollHeight - window.innerHeight; if (bar.current) bar.current.style.scale = `${max > 0 ? window.scrollY / max : 0} 1`; };
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
     window.addEventListener("keydown", k);
@@ -15,6 +22,7 @@ export default function Nav() {
   }, []);
   return (
     <header className="fixed inset-x-0 top-3 z-50 px-3">
+      <span ref={bar} className="fixed inset-x-0 top-0 h-[5px] origin-left bg-pink" style={{ scale: "0 1" }} aria-hidden="true" />
       <nav className="pop-sm mx-auto flex max-w-[940px] items-center justify-between gap-2 !rounded-full bg-paper py-1.5 pe-1.5 ps-2" aria-label="Main">
         <a href="#top" className="flex items-center gap-2.5" aria-label="Nagham Alhoubani, back to top">
           <span className="grid h-10 w-10 place-items-center rounded-full border-[2.5px] border-ink bg-pink pb-1 text-[21px] font-bold">ن</span>
@@ -22,7 +30,7 @@ export default function Nav() {
         </a>
         <ul className="hidden items-center gap-1 md:flex">
           {LINKS.map((c) => (
-            <li key={c.id}><a href={`#${c.id}`} className="rounded-full px-3.5 py-2 text-[14.5px] font-semibold transition hover:bg-sun">{c.label}</a></li>
+            <li key={c.id}><a href={`#${c.id}`} className="navlink rounded-full px-3.5 py-2 text-[14.5px] font-semibold">{c.label}</a></li>
           ))}
         </ul>
         <div className="flex items-center gap-1.5">
