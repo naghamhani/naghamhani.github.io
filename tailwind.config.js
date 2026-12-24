@@ -9,10 +9,10 @@ module.exports = {
         ink: { DEFAULT: v("--ink"), 2: v("--ink-2"), 3: v("--ink-3"), bg: v("--ink"), bg2: v("--ink-2") },
                 // Accents: warm and lively, but a step down from pure primaries.
         // "soft" is the wash a whole section sits on.
-        sun: { DEFAULT: "#F3C653", soft: "#FBEDC4" }, pink: { DEFAULT: "#EF7A66", soft: "#FAD6CE" }, blue: { DEFAULT: "#7F9BE6", soft: "#D8E1F8" },
-        lime: { DEFAULT: "#B9D287", soft: "#E4EECD" }, orange: { DEFAULT: "#F0A368", soft: "#F9DFC8" }, grape: { DEFAULT: "#B3A0E4", soft: "#E5DDF7" }, mint: { DEFAULT: "#86CDB6", soft: "#D4EDE5" },
+        sun: { DEFAULT: "#C9BBF3", soft: "#FBF7F0" }, pink: { DEFAULT: "#EF7A66", soft: "#FAD6CE" }, blue: { DEFAULT: "#7F9BE6", soft: "#D8E1F8" },
+        lime: { DEFAULT: "#B9D287", soft: "#E4EECD" }, orange: { DEFAULT: "#F0A368", soft: "#F9DFC8" }, grape: { DEFAULT: "#A08BDD", soft: "#E5DDF7" }, mint: { DEFAULT: "#86CDB6", soft: "#D4EDE5" },
         // Older component names, mapped onto the new palette.
-        terracotta: { DEFAULT: "#E2604B", dk: "#C94A37" }, ochre: "#F3C653", wine: "#B3A0E4",
+        terracotta: { DEFAULT: "#E2604B", dk: "#C94A37" }, ochre: "#C9BBF3", wine: "#B3A0E4",
       },
       fontFamily: {
         display: ['Rubik', 'system-ui', 'sans-serif'],
