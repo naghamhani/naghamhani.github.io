@@ -1,12 +1,12 @@
-// Home plus eight chapters. The home board, the sheets and ⌘K all use this list.
+// Sections of the page, in order. The nav and ⌘K both use this list.
 export const CHAPTERS: { id: string; label: string }[] = [
-  { id: "top", label: "Home" },
-  { id: "work", label: "The wins" },
-  { id: "about", label: "Profile" },
-  { id: "experience", label: "The path" },
+  { id: "top", label: "Top" },
+  { id: "work", label: "Wins" },
+  { id: "about", label: "About" },
+  { id: "experience", label: "Journey" },
   { id: "projects", label: "Projects" },
-  { id: "gallery", label: "In pictures" },
-  { id: "credentials", label: "Receipts" },
+  { id: "gallery", label: "Photos" },
+  { id: "credentials", label: "Certificates" },
   { id: "writing", label: "Writing" },
   { id: "contact", label: "Contact" },
 ];

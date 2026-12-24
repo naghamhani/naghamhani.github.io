@@ -1,37 +1,31 @@
 /** @type {import('tailwindcss').Config} */
 const v = (name) => `rgb(var(${name}) / <alpha-value>)`;
 module.exports = {
-  darkMode: "class",
   content: ["./app/**/*.{js,jsx,ts,tsx}", "./components/**/*.{js,jsx,ts,tsx}", "./*.{js,jsx,ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        // Palette is driven by CSS variables (see globals.css) so a `.dark`
-        // class on <html> inverts the paper/ink families site-wide.
         paper: { DEFAULT: v("--paper"), 2: v("--paper-2"), 3: v("--paper-3") },
-        ink: { DEFAULT: v("--ink"), 2: v("--ink-2"), 3: v("--ink-3"), bg: v("--ink-bg"), bg2: v("--ink-bg2") },
-        // Names are historical: terracotta = raspberry (the accent), ochre = soft pink for dark surfaces, wine = plum.
-        terracotta: { DEFAULT: "#B5326C", dk: "#962555" },
-        ochre: "#F4B8CB",
-        wine: "#5E1F4A",
-        // Pastel tile colours; they deepen in dark mode (see globals.css).
-        blush: v("--blush"), lilac: v("--lilac"), butter: v("--butter"), sage: v("--sage"), sky: v("--sky"),
+        ink: { DEFAULT: v("--ink"), 2: v("--ink-2"), 3: v("--ink-3"), bg: v("--ink"), bg2: v("--ink-2") },
+        // The loud ones. Text on all of them is ink.
+        sun: "#FFD43B", pink: "#FF6FAE", blue: "#6C8CFF", lime: "#B9F25A", orange: "#FF8C42", grape: "#B08CFF", mint: "#4FE0B5",
+        // Older component names, mapped onto the new palette.
+        terracotta: { DEFAULT: "#E8327C", dk: "#C81E64" }, ochre: "#FFD43B", wine: "#B08CFF",
       },
       fontFamily: {
-        display: ['"Bricolage Grotesque"', '"Hanken Grotesk"', 'system-ui', 'sans-serif'],
-        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
-        sans: ['"Hanken Grotesk"', 'Inter', 'system-ui', 'sans-serif'],
+        display: ['Rubik', 'system-ui', 'sans-serif'],
+        sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+        note: ['Caveat', 'cursive'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
-        pixel: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
-        arabic: ['Tajawal', '"Hanken Grotesk"', 'sans-serif'],
+        arabic: ['Tajawal', 'sans-serif'],
       },
-      maxWidth: { container: "1280px" },
-      transitionTimingFunction: { brand: "cubic-bezier(.2,.7,.2,1)" },
+      maxWidth: { container: "1240px" },
       keyframes: {
-        pulse2: { "0%": { boxShadow: "0 0 0 0 rgba(181,50,108,.5)" }, "70%": { boxShadow: "0 0 0 12px rgba(181,50,108,0)" }, "100%": { boxShadow: "0 0 0 0 rgba(181,50,108,0)" } },
-        drift: { "0%": { transform: "translate3d(0,0,0) scale(1)" }, "100%": { transform: "translate3d(2.5%,-2%,0) scale(1.06)" } },
+        bob: { "0%,100%": { transform: "translateY(0) rotate(var(--r,0deg))" }, "50%": { transform: "translateY(-10px) rotate(var(--r,0deg))" } },
+        spinslow: { to: { transform: "rotate(360deg)" } },
+        wave: { "0%,60%,100%": { transform: "rotate(0)" }, "10%,30%": { transform: "rotate(16deg)" }, "20%,40%": { transform: "rotate(-10deg)" } },
       },
-      animation: { pulse2: "pulse2 2.4s infinite", drift: "drift 22s ease-in-out infinite alternate" },
+      animation: { bob: "bob 5s ease-in-out infinite", spinslow: "spinslow 18s linear infinite", wave: "wave 2.6s ease-in-out infinite" },
     },
   },
   plugins: [],

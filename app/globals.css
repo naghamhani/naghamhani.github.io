@@ -4,123 +4,68 @@
 
 :root {
   --ease: cubic-bezier(.2,.7,.2,1);
-  /* Light theme — RGB channels so Tailwind alpha modifiers work */
-  --paper: 251 247 243;    /* warm ivory */
-  --paper-2: 244 237 231;
-  --paper-3: 232 222 215;
-  --ink: 36 22 42;         /* aubergine */
-  --ink-2: 84 66 92;
-  --ink-3: 133 115 140;
-  --ink-bg: 33 20 42;
-  --ink-bg2: 46 29 57;
-  /* pastel tiles */
-  --blush: 250 221 228;
-  --lilac: 232 223 249;
-  --butter: 251 236 198;
-  --sage: 220 234 215;
-  --sky: 215 231 246;
+  --paper: 255 248 236;   /* cream */
+  --paper-2: 255 239 214;
+  --paper-3: 245 223 191;
+  --ink: 23 19 15;        /* near-black, warm */
+  --ink-2: 74 66 59;
+  --ink-3: 128 117 107;
 }
 
-/* Dark theme — paper/ink families invert, pastels deepen */
-.dark {
-  color-scheme: dark;
-  --paper: 23 15 28;
-  --paper-2: 33 23 40;
-  --paper-3: 48 35 57;
-  --ink: 246 238 240;
-  --ink-2: 208 192 210;
-  --ink-3: 152 134 158;
-  --ink-bg: 13 8 17;
-  --ink-bg2: 26 17 32;
-  --blush: 78 36 55;
-  --lilac: 54 42 88;
-  --butter: 80 62 26;
-  --sage: 35 60 46;
-  --sky: 30 52 78;
-}
-/* Surfaces that are always dark keep the light-theme tokens so their
-   text-paper / bg-ink utilities never flip. */
-.on-dark {
-  --paper: 251 247 243;
-  --paper-2: 244 237 231;
-  --paper-3: 232 222 215;
-  --ink: 36 22 42;
-  --ink-2: 84 66 92;
-  --ink-3: 133 115 140;
-}
+html { scroll-behavior: smooth; scroll-padding-top: 96px; overflow-x: clip; }
+body { @apply bg-paper font-sans text-ink antialiased; line-height: 1.6; overflow-x: clip; }
+::selection { background: #FFD43B; color: #17130F; }
+:focus-visible { outline: 3px solid #6C8CFF; outline-offset: 3px; border-radius: 8px; }
 
-html { scroll-behavior: smooth; scroll-padding-top: 92px; overflow-x: clip; }
-body { @apply bg-paper text-ink font-sans antialiased; line-height: 1.65; overflow-x: clip; /* clip, not hidden: hidden would make body a scroll container and break position: sticky */
-  transition: background-color .4s var(--ease), color .4s var(--ease); }
-.font-arabic-root body, html[dir="rtl"] body { @apply font-arabic; }
-::selection { background: #B5326C; color: #fff; }
-:focus-visible { outline: 2.5px solid #B5326C; outline-offset: 3px; border-radius: 6px; }
+.wrap { @apply mx-auto w-full max-w-container px-5 sm:px-8; }
 
-.reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+/* The look: thick outline, hard shadow, no blur anywhere. */
+.pop { border: 2.5px solid rgb(var(--ink)); border-radius: 26px; box-shadow: 6px 6px 0 rgb(var(--ink)); }
+.pop-sm { border: 2.5px solid rgb(var(--ink)); border-radius: 18px; box-shadow: 4px 4px 0 rgb(var(--ink)); }
+.pop-w { border: 2.5px solid rgb(var(--paper)); border-radius: 26px; box-shadow: 6px 6px 0 rgb(var(--paper)); }
+.lift { transition: transform .22s var(--ease), box-shadow .22s var(--ease); }
+.lift:hover { transform: translate(-3px,-3px) rotate(0deg); box-shadow: 10px 10px 0 rgb(var(--ink)); }
+.btn { @apply inline-flex h-12 items-center gap-2 rounded-full border-[2.5px] border-ink px-6 font-display text-[15px] font-bold; box-shadow: 4px 4px 0 rgb(var(--ink)); transition: transform .15s var(--ease), box-shadow .15s var(--ease); }
+.btn:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 rgb(var(--ink)); }
+.btn:active { transform: translate(3px,3px); box-shadow: 1px 1px 0 rgb(var(--ink)); }
+.chip { @apply inline-flex items-center rounded-full border-2 border-ink bg-paper px-3 py-1 font-mono text-[11.5px] font-medium; }
+.tag { @apply inline-block rounded-full border-[2.5px] border-ink px-4 py-1.5 font-display text-[13px] font-extrabold uppercase tracking-[.08em]; box-shadow: 3px 3px 0 rgb(var(--ink)); }
+.note { font-family: 'Caveat', cursive; font-weight: 700; line-height: 1.1; }
+.hl { @apply inline-block rounded-2xl border-[2.5px] border-ink px-3; box-shadow: 5px 5px 0 rgb(var(--ink)); }
+.tape { @apply absolute left-1/2 -top-4 h-8 w-28 -translate-x-1/2 -rotate-3 border-2 border-ink/20 bg-sun/80; }
+
+/* Pieces the certificate shelf, essays, lightbox and palette already use */
+.card { @apply bg-white; border: 2.5px solid rgb(var(--ink)); border-radius: 22px; box-shadow: 5px 5px 0 rgb(var(--ink)); }
+.cloth-dark { background-color: rgb(var(--ink)); }
+.pixel-head { @apply font-display font-extrabold uppercase tracking-[.1em]; }
+.font-display em, .font-display .italic, .font-display.italic { font-family: 'Caveat', cursive; font-style: normal; font-weight: 700; letter-spacing: 0; }
+.no-scrollbar { scrollbar-width: none; } .no-scrollbar::-webkit-scrollbar { display: none; }
+.fade-up { animation: fadeUp .45s var(--ease) both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } }
+
+.reveal { opacity: 0; transform: translateY(26px) scale(.98); transition: opacity .6s var(--ease), transform .6s var(--ease); }
 .reveal.in { opacity: 1; transform: none; }
 
-/* typewriter caret */
-.tw-caret { margin-inline-start: .04em; border-radius: 1px; animation: caretBlink 1.05s steps(1) infinite; }
-.tw-caret[data-done="1"] { animation: caretBlink 1.05s steps(1) infinite; }
-@keyframes caretBlink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
-
-/* Shared page column */
-.wrap { @apply mx-auto w-full max-w-container px-5 sm:px-8 lg:px-20; }
-/* Always-dark surface */
-.cloth-dark { background-color: rgb(var(--ink-bg)); }
-/* Hairline rule */
-.stitch-rule { height: 1px; background: currentColor; }
-/* Display type: Bricolage Grotesque, tight; emphasis switches to Instrument Serif italic */
-.font-display { font-optical-sizing: auto; }
-.font-display em, .font-display .italic, .font-display.italic { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -.015em; }
-/* Home board tiles */
-.tile { @apply relative isolate flex flex-col overflow-hidden rounded-[28px] p-5 sm:p-6; animation: fadeUp .7s var(--ease) both; transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
-a.tile:hover { transform: translateY(-4px); box-shadow: 0 26px 44px -30px rgb(var(--ink-bg) / .55); }
-.tile-top { @apply flex items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[.16em]; }
-.tile-arrow { @apply grid h-9 w-9 flex-none place-items-center rounded-full border border-current text-[15px] transition duration-300; }
-a.tile:hover .tile-arrow { transform: rotate(45deg); background: rgb(var(--ink)); border-color: rgb(var(--ink)); color: rgb(var(--paper)); }
-/* A chapter sheet rising over the board */
-.sheet-in { animation: sheetIn .45s var(--ease) both; }
-@keyframes sheetIn { from { opacity: 0; transform: translateY(28px); } }
-.card { @apply rounded-2xl border border-ink/10 bg-paper/80 backdrop-blur-[2px]; box-shadow: 0 1px 0 rgb(var(--ink) / .04), 0 24px 48px -36px rgb(var(--ink) / .35); }
-
-/* Small label above a heading */
-.pixel-head { font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 500; text-transform: uppercase; letter-spacing: .18em; line-height: 1.5; }
-
-/* Diagonal-hatch dividers for technical sections (Ink 3 hatch) */
-.hatch { height: 30px; background-image: repeating-linear-gradient(135deg, rgb(var(--ink-3) / .55), rgb(var(--ink-3) / .55) 1.5px, transparent 1.5px, transparent 9px); }
-.slashes { font-family: 'JetBrains Mono', monospace; letter-spacing: .35em; color: rgb(var(--ink-3) / .7); user-select: none; }
-
-.marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); mask-image: linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent); }
-.marquee-track { display: flex; width: max-content; animation: scrollx 48s linear infinite; }
+.marquee { overflow: hidden; }
+.marquee-track { display: flex; width: max-content; animation: scrollx 40s linear infinite; }
 .marquee-track.rev { animation-direction: reverse; }
-.marquee-track.fast { animation-duration: 32s; }
 .marquee:hover .marquee-track { animation-play-state: paused; }
 @keyframes scrollx { to { transform: translateX(-50%); } }
-html[dir="rtl"] .marquee-track { animation-direction: reverse; }
-html[dir="rtl"] .marquee-track.rev { animation-direction: normal; }
 
-/* the photo wall drifts slower, and each row pauses on its own */
-.marquee-track.wall { animation-duration: 110s; }
-.wall-row:hover .marquee-track { animation-play-state: paused; }
-.kinetic-outline { color: transparent; -webkit-text-stroke: 1.2px rgb(var(--ink) / .55); }
-.no-scrollbar { scrollbar-width: none; } .no-scrollbar::-webkit-scrollbar { display: none; }
-.fade-up { animation: fadeUp .5s var(--ease) both; }
-@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } }
+.masonry { column-gap: 22px; columns: 4; }
+.masonry > * { break-inside: avoid; margin-bottom: 26px; }
+@media (max-width: 1024px){ .masonry { columns: 3; } }
+@media (max-width: 640px){ .masonry { columns: 2; column-gap: 14px; } .masonry > * { margin-bottom: 18px; } }
 
-.masonry { column-gap: 16px; columns: 4; }
-.masonry > * { break-inside: avoid; margin-bottom: 16px; }
-@media (max-width: 980px){ .masonry { columns: 3; } }
-@media (max-width: 640px){ .masonry { columns: 2; } }
-
-/* preloader — always the deepest dark regardless of theme */
-#pre { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; background: #21142A; transition: opacity .6s var(--ease), visibility .6s; }
-#pre.done { opacity: 0; visibility: hidden; }
-#pre .mono { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(120px,26vw,320px); color: #B5326C; line-height: 1; }
-#pre .cnt { position: absolute; bottom: 34px; inset-inline-start: 34px; color: #FBF7F3; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .2em; }
+/* preloader */
+#pre { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; background: #FFD43B; transition: transform .7s var(--ease), visibility .7s; }
+#pre.done { transform: translateY(-100%); visibility: hidden; }
+#pre .mono { font-family: 'Rubik', sans-serif; font-weight: 900; font-size: clamp(120px,26vw,300px); color: #17130F; line-height: 1; animation: bob 1.2s ease-in-out infinite; }
+#pre .cnt { position: absolute; bottom: 34px; inset-inline-start: 34px; color: #17130F; font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 13px; letter-spacing: .2em; }
+@keyframes bob { 50% { transform: translateY(-14px); } }
 
 /* command palette */
-#cmdk-overlay { position: fixed; inset: 0; z-index: 120; display: flex; align-items: flex-start; justify-content: center; padding: 14vh 16px 0; background: rgba(24,14,30,.55); backdrop-filter: blur(6px); animation: cmdkIn .18s var(--ease); }
+#cmdk-overlay { position: fixed; inset: 0; z-index: 120; display: flex; align-items: flex-start; justify-content: center; padding: 14vh 16px 0; background: rgba(23,19,15,.55); animation: cmdkIn .18s var(--ease); }
 @keyframes cmdkIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes cmdkPop { from { opacity: 0; transform: translateY(-10px) scale(.985); } to { opacity: 1; transform: none; } }
 

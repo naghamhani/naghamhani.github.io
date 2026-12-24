@@ -1,0 +1,29 @@
+import type { ReactNode } from "react";
+
+// Section heading: a tilted label sticker, then the big line.
+export function Head({ tag, tone = "bg-sun", children, note }: { tag: string; tone?: string; children: ReactNode; note?: string }) {
+  return (
+    <div className="mb-10 lg:mb-14">
+      <span className={`tag -rotate-2 ${tone}`}>{tag}</span>
+      <h2 className="mt-5 max-w-[18ch] font-display text-[clamp(34px,5.6vw,76px)] font-black leading-[.98] tracking-[-.03em]">{children}</h2>
+      {note && <p className="note mt-3 text-[clamp(22px,2.4vw,30px)]">{note}</p>}
+    </div>
+  );
+}
+
+// A strip of words running across the page.
+export function Ticker({ words, tone = "bg-ink text-paper", rev = false }: { words: string[]; tone?: string; rev?: boolean }) {
+  const COLORS = ["text-sun", "text-pink", "text-lime", "text-blue", "text-orange"];
+  const row = [...words, ...words, ...words, ...words];
+  return (
+    <div className={`marquee border-y-[2.5px] border-ink py-3.5 ${tone}`} aria-hidden="true">
+      <div className={`marquee-track ${rev ? "rev" : ""}`}>
+        {row.map((w, i) => (
+          <span key={i} className="flex flex-none items-center gap-6 pe-6 font-display text-[clamp(18px,2.2vw,28px)] font-black uppercase tracking-[-.01em]">
+            {w} <span className={COLORS[i % COLORS.length]}>✦</span>
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}

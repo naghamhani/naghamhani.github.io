@@ -29,8 +29,8 @@ export default function CommandPalette() {
   const inputRef = useRef<HTMLInputElement>(null);
 
   const go = (id: string) => {
-    if (id === "top") { window.history.pushState(null, "", window.location.pathname); window.dispatchEvent(new Event("popstate")); window.scrollTo({ top: 0 }); }
-    else window.location.hash = id;
+    if (id === "top") window.scrollTo({ top: 0, behavior: "smooth" });
+    else document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
   const commands: Command[] = useMemo(() => {
@@ -43,7 +43,6 @@ export default function CommandPalette() {
     }));
     const actions: Command[] = [
       { group: isAr ? "إجراءات" : "Actions", label: isAr ? "أعلى الصفحة" : "Back to top", hint: "↑", kw: "top home hero", run: () => go("top") },
-      { group: isAr ? "إجراءات" : "Actions", label: isDark ? (isAr ? "الوضع الفاتح" : "Switch to light theme") : (isAr ? "الوضع الداكن" : "Switch to dark theme"), hint: isDark ? "☀" : "☾", kw: "theme dark light mode night وضع داكن فاتح", run: toggleTheme },
     ];
     const links: Command[] = [
       { group: isAr ? "روابط" : "Links", label: isAr ? "تنزيل السيرة الذاتية" : "Download résumé", hint: "PDF", kw: "resume cv download سيرة", run: () => { window.open(LINKS.resume, "_blank"); } },
