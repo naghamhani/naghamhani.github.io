@@ -12,6 +12,7 @@ import Receipts from "../components/Receipts";
 import Writing from "../components/Writing";
 import Contact from "../components/Contact";
 import { Ticker } from "../components/Bits";
+import Motion from "../components/Motion";
 import { useI18n } from "../i18n";
 
 export default function Page() {
@@ -19,6 +20,7 @@ export default function Page() {
   return (
     <>
       <Preloader />
+      <Motion />
       <Nav />
       <CommandPalette />
       <main>

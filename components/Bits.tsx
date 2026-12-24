@@ -29,3 +29,14 @@ export function Ticker({ words, tone = "bg-ink text-paper", rev = false }: { wor
     </div>
   );
 }
+
+// Loose shapes that drift at their own speed as the section scrolls by.
+export function Shapes({ a = "bg-sun", b = "bg-lime", star = "text-ink" }: { a?: string; b?: string; star?: string }) {
+  return (
+    <div className="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true">
+      <span data-parallax="0.22" className={`floaty absolute right-[3%] top-24 h-24 w-24 rounded-full border-[2.5px] border-ink ${a}`} />
+      <span data-parallax="-0.14" data-px="0.05" className={`absolute bottom-[18%] left-[2%] h-16 w-16 animate-spinslow rounded-2xl border-[2.5px] border-ink ${b}`} />
+      <span data-parallax="0.34" className={`absolute right-[9%] top-[46%] animate-spinslow font-display text-[58px] font-black leading-none ${star}`}>✦</span>
+    </div>
+  );
+}

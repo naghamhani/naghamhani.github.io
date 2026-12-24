@@ -1,4 +1,5 @@
 "use client";
+import type React from "react";
 import { useI18n } from "../i18n";
 import { TECH } from "../data";
 import Reveal from "./Reveal";
@@ -32,7 +33,7 @@ export default function About() {
           <div>
             <div className="grid grid-cols-2 gap-5">
               {t.stats.map((s, i) => (
-                <Reveal key={s.l} data-fx="pop" delay={i * 0.08} className={`pop lift flex aspect-square flex-col justify-between p-4 sm:p-5 ${STATS[i]} ${i % 2 ? "rotate-2" : "-rotate-2"}`}>
+                <Reveal key={s.l} data-fx="pop" delay={i * 0.08} style={{ "--i": i } as React.CSSProperties} className={`pop lift floaty flex aspect-square flex-col justify-between p-4 sm:p-5 ${STATS[i]} ${i % 2 ? "rotate-2" : "-rotate-2"}`}>
                   <span className="font-display text-[clamp(38px,5vw,64px)] font-black leading-none tracking-[-.04em]"><CountUp value={s.n} /></span>
                   <span className="text-[14px] font-semibold leading-snug">{s.l}</span>
                 </Reveal>
@@ -46,7 +47,7 @@ export default function About() {
         <div className="mt-7 grid gap-6 md:grid-cols-3">
           {t.focus.pillars.map((p, i) => (
             <Reveal key={p.h} delay={i * 0.06} className="pop lift flex flex-col bg-white p-6">
-              <span className={`grid h-16 w-16 place-items-center rounded-2xl border-[2.5px] border-ink text-[30px] ${PILLARS[i].tone}`} aria-hidden="true">{PILLARS[i].e}</span>
+              <span className={`grid h-16 w-16 place-items-center rounded-2xl border-[2.5px] border-ink text-[30px] wig ${PILLARS[i].tone}`} aria-hidden="true">{PILLARS[i].e}</span>
               <h4 className="mt-5 font-display text-[22px] font-black leading-tight tracking-[-.02em]">{p.h}</h4>
               <p className="mt-2.5 text-[15.5px] text-ink-2">{p.p}</p>
               <ul className="mt-auto flex flex-wrap gap-1.5 pt-5">{p.s.split(" · ").map((c) => <li key={c} className="chip">{c}</li>)}</ul>

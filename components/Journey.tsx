@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useI18n } from "../i18n";
 import { experience } from "../lib/data";
 import { asset } from "../asset";
-import { Head } from "./Bits";
+import { Head, Shapes } from "./Bits";
 
 type Kind = "Role" | "Award" | "Fellowship" | "Scholarship" | "Mentorship" | "Education";
 interface Entry { kind: Kind; h: string; org: string; date: string; p?: string; chips?: string[]; year?: number; also?: Kind }
@@ -55,8 +55,9 @@ export default function Journey() {
   const [i, setI] = useState(0);
   const g = GROUPS[i];
   return (
-    <section id="experience" className="border-y-[2.5px] border-ink bg-blue py-20 lg:py-28">
-      <div className="wrap">
+    <section id="experience" className="relative overflow-clip border-y-[2.5px] border-ink bg-blue py-20 lg:py-28">
+      <Shapes a="bg-pink" b="bg-sun" />
+      <div className="wrap relative">
         <Head tag="The journey" tone="bg-lime" note="pick a year ↓">{t.experience.title[0]}{t.experience.title[1]}</Head>
 
         <div className="no-scrollbar -mx-5 flex gap-3 overflow-x-auto px-5 pb-3 sm:mx-0 sm:flex-wrap sm:px-0" role="tablist" aria-label="Years">
@@ -68,14 +69,14 @@ export default function Journey() {
         </div>
 
         <div key={g.y} className="mt-9 grid gap-8 lg:grid-cols-[.72fr_1.28fr] lg:gap-12">
-          <figure className="pop fade-up -rotate-2 self-start bg-white p-3.5 pb-5 lg:sticky lg:top-28">
+          <figure className="pop flip-in -rotate-2 self-start bg-white p-3.5 pb-5 lg:sticky lg:top-28">
             <span className="tape" aria-hidden="true" />
             <img src={asset(g.img)} alt="" className="aspect-[4/5] w-full rounded-[14px] border-2 border-ink object-cover" />
             <figcaption className="note mt-3 text-center text-[25px] leading-tight">{g.y}: {g.line}</figcaption>
           </figure>
           <ol className="grid gap-5 sm:grid-cols-2">
             {g.items.map((e, k) => (
-              <li key={e.h} style={{ animationDelay: `${k * 50}ms` }} className="pop-sm fade-up flex flex-col bg-white p-5">
+              <li key={e.h} style={{ animationDelay: `${k * 70}ms` }} className={`pop-sm lift flex flex-col bg-white p-5 ${k % 2 ? "slide-r" : "slide-l"}`}>
                 <p className="flex flex-wrap items-center gap-2 font-mono text-[11.5px] font-medium uppercase tracking-[.08em] text-ink-2">
                   <span className={`rounded-full border-2 border-ink px-2.5 py-0.5 font-display text-[11.5px] font-extrabold tracking-normal text-ink ${BADGE[e.kind]}`}>{ICON[e.kind]} {e.kind}</span>
                   {e.also && <span className={`rounded-full border-2 border-ink px-2.5 py-0.5 font-display text-[11.5px] font-extrabold tracking-normal text-ink ${BADGE[e.also]}`}>{ICON[e.also]} {e.also}</span>}

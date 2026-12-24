@@ -4,7 +4,8 @@ import { useI18n } from "../i18n";
 import { asset } from "../asset";
 import { useLightbox } from "../lightbox";
 import gallery from "../data/gallery.json";
-import { Head } from "./Bits";
+import { Head, Shapes } from "./Bits";
+import Reveal from "./Reveal";
 
 
 const CATS = ["all", "award", "experience", "impact"] as const;
@@ -32,8 +33,9 @@ export default function Gallery() {
   const shown = all ? list : list.slice(0, FIRST);
   const items = list.map(toItem);
   return (
-    <section id="gallery" className="border-y-[2.5px] border-ink bg-grape py-20 lg:py-28">
-      <div className="wrap">
+    <section id="gallery" className="relative overflow-clip border-y-[2.5px] border-ink bg-grape py-20 lg:py-28">
+      <Shapes a="bg-lime" b="bg-orange" />
+      <div className="wrap relative">
         <Head tag="Photos" tone="bg-orange" note="tap a photo to open it">{t.gallery.title[0]}{t.gallery.title[1]}</Head>
         <div className="mb-10 flex flex-wrap gap-2.5">
           {CATS.map((c) => (
@@ -42,14 +44,14 @@ export default function Gallery() {
         </div>
         <div className="masonry">
           {shown.map((g, i) => (
-            <button key={g.src} type="button" onClick={() => open(items, i)} className={`pop-sm lift block w-full bg-white p-2.5 pb-3 text-start ${TILT[i % TILT.length]}`} aria-label={`Open: ${g[lang]}`}>
+            <Reveal as="button" data-fx="pop" delay={(i % 4) * 0.07} key={g.src} type="button" onClick={() => open(items, i)} className={`pop-sm lift block w-full bg-white p-2.5 pb-3 text-start ${TILT[i % TILT.length]}`} aria-label={`Open: ${g[lang]}`}>
               <span className="relative block overflow-hidden rounded-[10px] border-2 border-ink">
                 <img src={asset(g.src)} alt="" loading="lazy" className="w-full object-cover" />
                 {g.video && <span className="absolute inset-0 grid place-items-center bg-ink/25 text-[40px]" aria-hidden="true">▶️</span>}
               </span>
               <span className="note mt-2 block px-1 text-[18px] leading-tight sm:text-[20px]">{g[lang]}</span>
               <span className="mt-1 block px-1 font-mono text-[10.5px] text-ink-3">{fmtDate(g.date)}</span>
-            </button>
+            </Reveal>
           ))}
         </div>
         {list.length > FIRST && (

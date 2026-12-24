@@ -8,9 +8,9 @@ export default function Hero() {
   return (
     <section id="top" className="relative overflow-hidden bg-sun pb-16 pt-28 lg:pb-24 lg:pt-36">
       {/* loose shapes */}
-      <span className="absolute -left-10 top-40 hidden h-28 w-28 animate-bob rounded-full border-[2.5px] border-ink bg-pink lg:block" aria-hidden="true" />
-      <span className="absolute bottom-10 left-[44%] hidden h-14 w-14 animate-bob rounded-2xl border-[2.5px] border-ink bg-blue [--r:14deg] [animation-delay:-2s] lg:block" aria-hidden="true" />
-      <span className="absolute right-6 top-28 hidden animate-spinslow font-display text-[54px] font-black leading-none lg:block" aria-hidden="true">✦</span>
+      <span data-parallax="0.35" className="absolute -left-10 top-40 hidden h-28 w-28 animate-bob rounded-full border-[2.5px] border-ink bg-pink lg:block" aria-hidden="true" />
+      <span data-parallax="-0.25" data-px="0.12" className="absolute bottom-10 left-[44%] hidden h-14 w-14 animate-bob rounded-2xl border-[2.5px] border-ink bg-blue [--r:14deg] [animation-delay:-2s] lg:block" aria-hidden="true" />
+      <span data-parallax="0.5" className="absolute right-6 top-28 hidden animate-spinslow font-display text-[54px] font-black leading-none lg:block" aria-hidden="true">✦</span>
 
       <div className="wrap relative grid items-center gap-x-10 gap-y-14 lg:grid-cols-[1.15fr_.85fr]">
         <div>
@@ -24,13 +24,13 @@ export default function Hero() {
           <p style={{ "--i": 3 } as React.CSSProperties} className="enter mt-5 max-w-[54ch] text-[17px] font-medium text-ink/85">{t.hero.lead}</p>
           <div style={{ "--i": 4 } as React.CSSProperties} className="enter mt-8 flex flex-wrap gap-3.5">
             <a href="#work" className="btn bg-ink text-paper">See the wins <span aria-hidden="true">→</span></a>
-            <a href="#contact" className="btn bg-paper">Say hi</a>
+            <a href="#contact" data-confetti className="btn bg-paper">Say hi</a>
             <a href={asset("/Nagham_Alhoubani_Resume_2026.pdf")} download className="btn bg-lime">Résumé ↓</a>
           </div>
         </div>
 
         <div style={{ "--i": 3 } as React.CSSProperties} className="enter relative mx-auto w-full max-w-[420px] lg:max-w-none">
-          <figure className="pop relative rotate-3 bg-white p-3.5 pb-5 transition duration-300 hover:rotate-0">
+          <figure data-parallax="0.07" className="pop floaty relative rotate-3 bg-white p-3.5 pb-5 transition duration-300 hover:rotate-0">
             <span className="tape" aria-hidden="true" />
             <img src={asset("img/graduated.jpg")} alt="Nagham in her graduation cap and gown" className="aspect-[4/5] w-full rounded-[14px] border-2 border-ink object-cover object-top" />
             <figcaption className="note mt-3 text-center text-[27px]">class of 2025 🎓</figcaption>

@@ -35,7 +35,7 @@ export default function Nav() {
         </ul>
         <div className="flex items-center gap-1.5">
           <button onClick={() => window.dispatchEvent(new Event("cmdk:open"))} className="hidden h-10 items-center gap-1.5 rounded-full border-2 border-ink/25 px-3 font-mono text-[11.5px] transition hover:border-ink sm:inline-flex" aria-label="Search and quick actions">⌘K</button>
-          <a href="#contact" className="inline-flex h-10 items-center rounded-full border-[2.5px] border-ink bg-ink px-4 font-display text-[14px] font-bold text-paper transition hover:bg-pink hover:text-ink">Say hi 👋</a>
+          <a href="#contact" data-confetti className="inline-flex h-10 items-center rounded-full border-[2.5px] border-ink bg-ink px-4 font-display text-[14px] font-bold text-paper transition hover:bg-pink hover:text-ink">Say hi 👋</a>
           <button onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label="Menu" className="grid h-10 w-10 place-items-center rounded-full border-[2.5px] border-ink bg-sun text-[18px] font-bold md:hidden">{open ? "✕" : "☰"}</button>
         </div>
       </nav>
