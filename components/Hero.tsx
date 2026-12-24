@@ -18,9 +18,11 @@ export default function Hero() {
           <h1 style={{ "--i": 1 } as React.CSSProperties} className="enter mt-5 font-display text-[clamp(52px,9.6vw,138px)] font-black leading-[.86] tracking-[-.045em]">
             Nagham <span className="hl mt-2 -rotate-2 bg-pink pb-[.06em]">Alhoubani</span>
           </h1>
-          <p style={{ "--i": 2 } as React.CSSProperties} className="enter mt-8 max-w-[20ch] font-display text-[clamp(24px,3vw,42px)] font-extrabold leading-[1.05] tracking-[-.025em]">
-            {t.hero.title[0]}<span className="note text-[1.25em]">{t.hero.title[1]}</span>{t.hero.title[2]}
-          </p>
+          <div className="[container-type:inline-size]">
+            <p style={{ "--i": 2 } as React.CSSProperties} className="enter mt-8 whitespace-nowrap font-display text-[min(42px,5.9cqw)] font-extrabold leading-[1.15] tracking-[-.025em]">
+              {t.hero.title[0]}<span className="note text-[1.25em]">{t.hero.title[1]}</span>{t.hero.title[2]}
+            </p>
+          </div>
           <p style={{ "--i": 3 } as React.CSSProperties} className="enter mt-5 max-w-[54ch] text-[17px] font-medium text-ink/85">{t.hero.lead}</p>
           <div style={{ "--i": 4 } as React.CSSProperties} className="enter mt-8 flex flex-wrap gap-3.5">
             <a href="#work" className="btn bg-ink text-paper">See the wins <span aria-hidden="true">→</span></a>
