@@ -3,7 +3,6 @@ import { useState, useEffect, useMemo } from "react";
 import { useI18n } from "../i18n";
 import { writings } from "../data";
 import { asset } from "../asset";
-import SectionHead from "./SectionHead";
 import Reveal from "./Reveal";
 import type { Writing as WritingItem } from "../types";
 
@@ -88,30 +87,36 @@ export default function Writing() {
   );
   return (
     <section id="writing" className="wrap py-20 lg:py-32">
-      <SectionHead index={t.writing.index} kicker={t.writing.kicker} meta={`${writings.length} pieces`} />
-      <Reveal as="h2" className="font-display text-[clamp(32px,4.8vw,66px)] font-medium leading-[1.02] tracking-[-.03em]">{t.writing.title}</Reveal>
-      <Reveal as="p" delay={0.08} className="mt-4 max-w-[62ch] text-[clamp(15px,1.3vw,18px)] text-ink-2">{t.writing.intro}</Reveal>
-      <div className="mt-10 flex flex-col gap-4">
-        {shown.map((w, i) => (
-          <Reveal key={w.title.en} delay={(i % 4) * 0.05}>
-            <div className="flex flex-col gap-4 card p-6 transition duration-300 hover:-translate-y-1 hover:shadow-[0_28px_46px_-34px_rgba(42,23,38,.5)] sm:flex-row sm:items-center sm:justify-between">
-              <span className="flex flex-col gap-1">
-                <strong className="font-display text-[19px] font-medium tracking-[-.01em] text-ink">{w.title[lang]}</strong>
-                <span className="text-[13.5px] text-ink-2">{w.blurb[lang]}</span>
-              </span>
-              <span className="flex flex-none items-center gap-2.5">
+      <div className="mb-10 flex flex-wrap items-end justify-between gap-x-10 gap-y-4 lg:mb-14">
+        <div>
+          <Reveal as="p" className="pixel-head mb-5 text-[11px] text-terracotta">08 · {t.writing.kicker}</Reveal>
+          <Reveal as="h2" className="max-w-[14ch] font-display text-[clamp(34px,5.2vw,78px)] font-medium leading-[.98] tracking-[-.035em]">{t.writing.title}</Reveal>
+        </div>
+        <Reveal as="p" delay={0.06} className="max-w-[44ch] text-[clamp(15px,1.3vw,18px)] text-ink-2">{t.writing.intro}</Reveal>
+      </div>
+      <div className="grid gap-5 md:grid-cols-2">
+        {shown.map((w, i) => {
+          const first = (w.body || []).find((b) => !b.startsWith("## ") && !b.startsWith("- ") && b.length > 120);
+          return (
+            <Reveal key={w.title.en} delay={i * 0.08} as="article" className={`group relative flex flex-col overflow-hidden rounded-[28px] p-7 transition duration-300 hover:-translate-y-1 sm:p-10 ${i === 0 ? "on-dark cloth-dark ring-1 ring-white/10 text-paper" : "card"}`}>
+              <span className={`pointer-events-none absolute -top-9 end-5 font-display text-[190px] font-medium italic leading-none ${i === 0 ? "text-paper/[.07]" : "text-ink/[.06]"}`} aria-hidden="true">”</span>
+              <span className={`font-mono text-[11.5px] uppercase tracking-[.16em] ${i === 0 ? "text-ochre" : "text-terracotta"}`}>Essay · {w.date}</span>
+              <h3 className="mt-5 font-display text-[clamp(28px,3.4vw,48px)] font-medium leading-[1.03] tracking-[-.03em]">{w.title[lang]}</h3>
+              <p className={`mt-3 text-[15px] ${i === 0 ? "text-paper/70" : "text-ink-2"}`}>{w.blurb[lang]}</p>
+              {first && <p className={`mt-6 line-clamp-4 border-s-2 ps-4 font-display text-[17px] italic leading-[1.55] ${i === 0 ? "border-ochre text-paper/85" : "border-terracotta text-ink"}`}>{first}</p>}
+              <span className="mt-auto flex flex-wrap items-center gap-2.5 pt-8">
                 {w.body && (
-                  <button onClick={() => setReading(w)} className="rounded-full bg-ink px-4 py-2 font-mono text-[12px] uppercase tracking-[.14em] text-paper transition hover:bg-terracotta">
+                  <button onClick={() => setReading(w)} className="rounded-full bg-terracotta px-5 py-2.5 font-mono text-[12px] uppercase tracking-[.14em] text-white transition hover:bg-terracotta-dk">
                     {t.writing.read} →
                   </button>
                 )}
-                <a href={asset(w.href)} target="_blank" rel="noopener noreferrer" className="rounded-full border-[1.5px] border-ink px-4 py-2 font-mono text-[12px] uppercase tracking-[.14em] transition hover:bg-ink hover:text-paper">
+                <a href={asset(w.href)} target="_blank" rel="noopener noreferrer" className={`rounded-full border-[1.5px] px-5 py-2.5 font-mono text-[12px] uppercase tracking-[.14em] transition ${i === 0 ? "border-paper/40 hover:bg-paper hover:text-ink-bg" : "border-ink hover:bg-ink hover:text-paper"}`}>
                   ↓ .{w.doc}
                 </a>
               </span>
-            </div>
-          </Reveal>
-        ))}
+            </Reveal>
+          );
+        })}
       </div>
       <ReadModal item={reading} onClose={() => setReading(null)} />
     </section>

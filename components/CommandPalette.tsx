@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useI18n } from "../i18n";
 import { asset } from "../asset";
 import { useTheme } from "../theme";
+import { CHAPTERS } from "../chapters";
 
 const LINKS = {
   email: "mailto:naghamhani20@gmail.com",
@@ -32,13 +33,12 @@ export default function CommandPalette() {
   };
 
   const commands: Command[] = useMemo(() => {
-    const navIds = ["about", "skills", "work", "experience", "gallery", "credentials", "writing", "contact"];
-    const navCmds: Command[] = navIds.map((id) => ({
-      group: isAr ? "تنقّل" : "Navigate",
-      label: (isAr ? "اذهب إلى " : "Go to ") + ((t.nav as Record<string, string>)[id] || id),
-      hint: `#${id}`,
-      kw: id + " " + ((t.nav as Record<string, string>)[id] || ""),
-      run: () => go(id),
+    const navCmds: Command[] = CHAPTERS.filter((c) => c.id !== "top").map((c) => ({
+      group: "Navigate",
+      label: "Go to " + c.label,
+      hint: `#${c.id}`,
+      kw: c.id + " " + c.label,
+      run: () => go(c.id),
     }));
     const actions: Command[] = [
       { group: isAr ? "إجراءات" : "Actions", label: isAr ? "أعلى الصفحة" : "Back to top", hint: "↑", kw: "top home hero", run: () => go("top") },
