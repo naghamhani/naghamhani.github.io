@@ -68,13 +68,13 @@ export default function Journey() {
           ))}
         </div>
 
-        <div key={g.y} className="mt-9 grid gap-8 lg:grid-cols-[.72fr_1.28fr] lg:gap-12">
+        <div key={g.y} className="mt-9 grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-12">
           <figure className="pop flip-in -rotate-2 self-start bg-white p-3.5 pb-5 lg:sticky lg:top-28">
             <span className="tape" aria-hidden="true" />
-            <img src={asset(g.img)} alt="" className="aspect-[4/5] w-full rounded-[14px] border-2 border-ink object-cover" />
+            <img src={asset(g.img)} alt="" className="aspect-[4/3] w-full rounded-[14px] border-2 border-ink object-cover" />
             <figcaption className="note mt-3 text-center text-[25px] leading-tight">{g.y}: {g.line}</figcaption>
           </figure>
-          <ol className="grid gap-5 sm:grid-cols-2">
+          <ol className={`grid gap-5 ${g.items.length > 2 ? "sm:grid-cols-2" : "lg:self-center"}`}>
             {g.items.map((e, k) => (
               <li key={e.h} style={{ animationDelay: `${k * 70}ms` }} className={`pop-sm lift flex flex-col bg-white p-5 ${k % 2 ? "slide-r" : "slide-l"}`}>
                 <p className="flex flex-wrap items-center gap-2 font-mono text-[11.5px] font-medium uppercase tracking-[.08em] text-ink-2">

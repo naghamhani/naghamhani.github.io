@@ -2,12 +2,30 @@
 import type { ReactNode } from "react";
 import Reveal from "./Reveal";
 
-// Section heading: a tilted label sticker, then the big line.
-export function Head({ tag, tone = "bg-sun", children, note }: { tag: string; tone?: string; children: ReactNode; note?: string }) {
-  return (
-    <div className="mb-10 lg:mb-14">
+// Section heading. "left" stacks it, "split" puts the note on the far side,
+// "center" centres everything, so sections do not all open the same way.
+export function Head({ tag, tone = "bg-sun", children, note, layout = "left" }: { tag: string; tone?: string; children: ReactNode; note?: string; layout?: "left" | "split" | "center" }) {
+  const h2 = "font-display text-[clamp(32px,5vw,68px)] font-black leading-[.98] tracking-[-.03em]";
+  if (layout === "center") return (
+    <div className="mb-9 text-center lg:mb-12">
       <Reveal as="span" data-fx="pop" className={`tag -rotate-2 ${tone}`}>{tag}</Reveal>
-      <Reveal as="h2" data-fx="left" delay={0.08} className="mt-5 max-w-[18ch] font-display text-[clamp(34px,5.6vw,76px)] font-black leading-[.98] tracking-[-.03em]">{children}</Reveal>
+      <Reveal as="h2" delay={0.08} className={`mx-auto mt-5 max-w-[20ch] ${h2}`}>{children}</Reveal>
+      {note && <Reveal as="p" delay={0.2} className="note mt-3 text-[clamp(22px,2.4vw,30px)]">{note}</Reveal>}
+    </div>
+  );
+  if (layout === "split") return (
+    <div className="mb-9 grid items-end gap-x-10 gap-y-4 lg:mb-12 lg:grid-cols-[1.5fr_1fr]">
+      <div>
+        <Reveal as="span" data-fx="pop" className={`tag -rotate-2 ${tone}`}>{tag}</Reveal>
+        <Reveal as="h2" data-fx="left" delay={0.08} className={`mt-5 max-w-[18ch] ${h2}`}>{children}</Reveal>
+      </div>
+      {note && <Reveal as="p" data-fx="right" delay={0.2} className="note text-[clamp(22px,2.4vw,30px)] leading-tight lg:pb-2 lg:text-end">{note}</Reveal>}
+    </div>
+  );
+  return (
+    <div className="mb-9 lg:mb-12">
+      <Reveal as="span" data-fx="pop" className={`tag -rotate-2 ${tone}`}>{tag}</Reveal>
+      <Reveal as="h2" data-fx="left" delay={0.08} className={`mt-5 max-w-[18ch] ${h2}`}>{children}</Reveal>
       {note && <Reveal as="p" delay={0.2} className="note mt-3 text-[clamp(22px,2.4vw,30px)]">{note}</Reveal>}
     </div>
   );

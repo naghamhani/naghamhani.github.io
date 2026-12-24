@@ -36,8 +36,8 @@ export default function Gallery() {
     <section id="gallery" className="relative overflow-clip border-y-2 border-ink bg-grape-soft py-20 lg:py-28">
       <Shapes a="bg-lime" b="bg-orange" />
       <div className="wrap relative">
-        <Head tag="Photos" tone="bg-orange" note="tap a photo to open it">{t.gallery.title[0]}{t.gallery.title[1]}</Head>
-        <div className="mb-10 flex flex-wrap gap-2.5">
+        <Head layout="center" tag="Photos" tone="bg-orange" note="tap a photo to open it">{t.gallery.title[0]}{t.gallery.title[1]}</Head>
+        <div className="mb-10 flex flex-wrap justify-center gap-2.5">
           {CATS.map((c) => (
             <button key={c} onClick={() => setFilter(c)} aria-pressed={filter === c} className={`btn !h-10 !px-4 !text-[14px] ${filter === c ? "bg-sun" : "bg-paper"}`}>{t.gallery.filters[c]}</button>
           ))}

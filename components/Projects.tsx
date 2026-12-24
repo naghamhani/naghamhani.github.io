@@ -14,24 +14,26 @@ export default function Projects() {
     <section id="projects" className="relative overflow-clip bg-lime-soft py-20 lg:py-28">
       <Shapes a="bg-pink" b="bg-grape" />
       <div className="wrap relative">
-        <Head tag="Projects" tone="bg-pink" note="the stuff I built when nobody was handing out trophies">Beyond the podium, the builds.</Head>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {builds.map((p, i) => (
-            <Reveal as="article" key={p.h.en} data-fx={i % 3 === 0 ? "left" : i % 3 === 2 ? "right" : undefined} delay={(i % 3) * 0.08} className={`pop lift flex flex-col bg-white p-6 ${i % 2 ? "rotate-1" : "-rotate-1"}`}>
-              <div className="flex items-center justify-between">
-                <span className={`grid h-14 w-14 place-items-center rounded-2xl border-2 border-ink text-[27px] wig ${TONES[i]}`} aria-hidden="true">{EMOJI[p.cat.en] || "✨"}</span>
-                <span className="chip">{p.cat[lang]}</span>
-              </div>
-              <h3 className="mt-5 font-display text-[22px] font-black leading-[1.1] tracking-[-.02em]">{p.h[lang]}</h3>
-              <p className="mt-2.5 text-[15px] text-ink-2">{p.p[lang]}</p>
-              <ul className="mt-auto flex flex-wrap gap-1.5 pt-5">{p.s.split(" · ").map((c) => <li key={c} className="chip !bg-paper-2">{c}</li>)}</ul>
-            </Reveal>
-          ))}
-          <a href="https://github.com/naghamhani" target="_blank" rel="noopener" className="pop lift flex min-h-[220px] flex-col justify-between bg-ink p-6 text-paper">
-            <span className="note text-[34px] text-sun">want the code?</span>
-            <span className="font-display text-[26px] font-black leading-tight">It lives on GitHub <span aria-hidden="true">↗</span></span>
+        <Head layout="split" tag="Projects" tone="bg-pink" note="the stuff I built when nobody was handing out trophies">Beyond the podium, the builds.</Head>
+        <Reveal className="pop overflow-hidden bg-white">
+          <ol>
+            {builds.map((p, i) => (
+              <li key={p.h.en} className="group grid items-center gap-x-6 gap-y-2 border-b-2 border-ink/15 px-5 py-5 transition-colors duration-300 hover:bg-paper-2 sm:px-7 lg:grid-cols-[64px_1fr_1.25fr_auto]">
+                <span className={`wig hidden h-12 w-12 place-items-center rounded-2xl border-2 border-ink text-[23px] transition-transform duration-300 group-hover:-rotate-12 lg:grid ${TONES[i]}`} aria-hidden="true">{EMOJI[p.cat.en] || "✨"}</span>
+                <div>
+                  <p className="font-mono text-[11.5px] font-medium uppercase tracking-[.1em] text-ink-3">{String(i + 1).padStart(2, "0")} · {p.cat[lang]}</p>
+                  <h3 className="mt-1 font-display text-[clamp(19px,1.9vw,24px)] font-black leading-[1.12] tracking-[-.02em] transition-transform duration-300 group-hover:translate-x-1.5">{p.h[lang]}</h3>
+                </div>
+                <p className="text-[15px] text-ink-2">{p.p[lang]}</p>
+                <ul className="flex flex-wrap gap-1.5 lg:max-w-[220px] lg:justify-end">{p.s.split(" · ").map((c) => <li key={c} className="chip !bg-paper-2 group-hover:!bg-white">{c}</li>)}</ul>
+              </li>
+            ))}
+          </ol>
+          <a href="https://github.com/naghamhani" target="_blank" rel="noopener" className="group flex flex-wrap items-center justify-between gap-x-6 gap-y-1 bg-ink px-5 py-6 text-paper sm:px-7">
+            <span className="note text-[30px] text-sun">want the code?</span>
+            <span className="font-display text-[clamp(20px,2.2vw,26px)] font-black">It lives on GitHub <span aria-hidden="true" className="inline-block transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1">↗</span></span>
           </a>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

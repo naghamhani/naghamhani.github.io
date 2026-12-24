@@ -1,5 +1,4 @@
 "use client";
-import type React from "react";
 import { useI18n } from "../i18n";
 import { projects, featured } from "../data";
 import { asset } from "../asset";
@@ -20,29 +19,46 @@ const wins = projects.filter((p) => isAward(p.cat.en)).map((p, i) => ({ ...p, im
 export default function Wins() {
   const { t, lang } = useI18n();
   const { open } = useLightbox();
+  const shots = wins.map((w) => ({ src: w.img, cap: w.h }));
   return (
     <section id="work" className="relative overflow-clip bg-pink-soft py-20 lg:py-28">
       <Shapes a="bg-sun" b="bg-blue" />
       <div className="wrap relative">
-        <Head tag="The wins" tone="bg-sun" note="four podiums so far, and I am still counting">{t.work.title[0]}{t.work.title[1]}</Head>
-        <div className="grid gap-x-7 gap-y-10 sm:grid-cols-2">
-          {wins.map((p, i) => (
-            <Reveal as="article" key={p.h.en} data-fx={i % 2 ? "right" : "left"} delay={(i % 2) * 0.08} className={`pop lift relative bg-white p-3.5 ${p.tilt}`}>
-              <span style={{ "--i": i } as React.CSSProperties} className={`absolute -right-4 -top-6 z-10 grid floaty h-[88px] w-[88px] rotate-12 place-items-center rounded-full border-2 border-ink font-display text-[27px] font-black shadow-[4px_4px_0_rgb(var(--ink))] ${p.badge}`}>{p.place}</span>
-              <button type="button" onClick={() => open(wins.map((w) => ({ src: w.img, cap: w.h })), i)} className="block w-full overflow-hidden rounded-[14px] border-2 border-ink" aria-label={`Open photo: ${p.h[lang]}`}>
-                <img src={asset(p.img)} alt="" loading="lazy" className="aspect-[16/10] w-full object-cover transition duration-500 hover:scale-105" />
+        <Head layout="split" tag="The wins" tone="bg-sun" note="four podiums so far, and I am still counting">{t.work.title[0]}{t.work.title[1]}</Head>
+        <div className="grid gap-7 lg:grid-cols-[1.08fr_.92fr]">
+          {wins.slice(0, 1).map((p) => (
+            <Reveal as="article" key={p.h.en} data-fx="left" className="pop lift relative flex flex-col bg-white p-3.5 lg:-rotate-1">
+              <span className={`floaty absolute -right-3 -top-6 z-10 grid h-[92px] w-[92px] rotate-12 place-items-center rounded-full border-2 border-ink font-display text-[28px] font-black shadow-[4px_4px_0_rgb(var(--ink))] ${p.badge}`}>{p.place}</span>
+              <button type="button" onClick={() => open(shots, 0)} className="relative block aspect-[16/11] w-full overflow-hidden rounded-[14px] border-2 border-ink lg:aspect-auto lg:min-h-[300px] lg:flex-1" aria-label={`Open photo: ${p.h[lang]}`}>
+                <img src={asset(p.img)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-[50%_30%] transition duration-500 hover:scale-105" />
               </button>
               <div className="px-2 pb-2 pt-5">
                 <p className="font-mono text-[12px] font-medium uppercase tracking-[.12em] text-ink-2">{p.medal} {p.place} place · {p.year}</p>
-                <h3 className="mt-2 font-display text-[clamp(22px,2.4vw,30px)] font-black leading-[1.08] tracking-[-.02em]">{p.h[lang]}</h3>
-                <p className="mt-2.5 text-[15.5px] text-ink-2">{p.p[lang]}</p>
+                <h3 className="mt-2 font-display text-[clamp(24px,2.8vw,36px)] font-black leading-[1.05] tracking-[-.02em]">{p.h[lang]}</h3>
+                <p className="mt-2.5 max-w-[52ch] text-[16px] text-ink-2">{p.p[lang]}</p>
                 <ul className="mt-4 flex flex-wrap gap-1.5">{p.s.split(" · ").map((c) => <li key={c} className="chip">{c}</li>)}</ul>
               </div>
             </Reveal>
           ))}
+          <div className="grid gap-6">
+            {wins.slice(1).map((p, k) => (
+              <Reveal as="article" key={p.h.en} data-fx="right" delay={k * 0.09} className="pop-sm lift relative grid grid-cols-[104px_1fr] items-center gap-4 bg-white p-3 sm:grid-cols-[150px_1fr] sm:gap-5">
+                <button type="button" onClick={() => open(shots, k + 1)} className="relative block h-full min-h-[112px] overflow-hidden rounded-[12px] border-2 border-ink" aria-label={`Open photo: ${p.h[lang]}`}>
+                  <img src={asset(p.img)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-500 hover:scale-105" />
+                </button>
+                <div className="py-1 pe-2">
+                  <p className="flex items-center gap-2 font-mono text-[11.5px] font-medium uppercase tracking-[.1em] text-ink-2">
+                    <span className={`rounded-full border-2 border-ink px-2.5 py-0.5 font-display text-[12px] font-black tracking-normal text-ink ${p.badge}`}>{p.medal} {p.place}</span>{p.year}
+                  </p>
+                  <h3 className="mt-2 font-display text-[clamp(18px,1.7vw,22px)] font-black leading-[1.12] tracking-[-.015em]">{p.h[lang]}</h3>
+                  <p className="mt-1.5 text-[14px] leading-snug text-ink-2">{p.p[lang]}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
 
-        <Reveal as="article" data-fx="pop" className="pop mt-14 grid overflow-hidden bg-ink text-paper md:grid-cols-[.9fr_1.1fr]">
+        <Reveal as="article" data-fx="pop" className="pop mt-10 grid overflow-hidden bg-ink text-paper md:grid-cols-[.9fr_1.1fr]">
           <img src={asset(featured.img)} alt="Nagham presenting her capstone" loading="lazy" className="h-64 w-full object-cover md:h-full" />
           <div className="p-7 sm:p-10">
             <span className="tag rotate-1 bg-lime text-ink !shadow-[3px_3px_0_rgb(var(--paper))]">{t.work.featuredBadge}</span>
