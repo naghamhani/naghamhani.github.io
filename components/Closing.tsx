@@ -3,13 +3,11 @@ import { useEffect, useState } from "react";
 import { useI18n } from "../i18n";
 import { asset } from "../asset";
 import Reveal from "./Reveal";
-import Stitch from "./Stitch";
-import { medallion } from "../lib/stitches";
 
 const EMAIL = "naghamhani20@gmail.com";
 const LINK = "rounded-full border-[1.5px] border-paper/35 px-5 py-2.5 text-[15px] font-semibold text-paper transition hover:border-paper hover:bg-paper hover:text-ink-bg";
 
-// Chapter 9. The same pattern as the opening, finished, with one thing to do.
+// Chapter 9. One thing to do.
 export default function Closing() {
   const { t } = useI18n();
   const [clock, setClock] = useState("");
@@ -21,11 +19,8 @@ export default function Closing() {
     return () => clearInterval(id);
   }, []);
   return (
-    <section id="contact" className="on-dark cloth-dark relative flex min-h-[100svh] flex-col overflow-hidden text-paper">
-      <div className="pointer-events-none absolute left-1/2 top-1/2 w-[min(96vh,150vw)] -translate-x-1/2 -translate-y-1/2 opacity-30">
-        <Stitch fn={medallion} cols={45} rows={45} duration={2800} tone="dark" />
-      </div>
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_20%,rgb(var(--ink-bg))_85%)]" aria-hidden="true" />
+    <section id="contact" className="on-dark cloth-dark relative flex min-h-[calc(100svh-66px)] flex-col overflow-hidden text-paper">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_55%_at_50%_0%,rgb(181_50_108/.38),transparent_70%)]" aria-hidden="true" />
 
       <div className="wrap relative flex flex-1 flex-col items-center justify-center py-24 text-center lg:py-32">
         <Reveal as="p" className="mb-6 flex items-center gap-2.5 font-mono text-[11.5px] uppercase tracking-[.16em] text-paper/70">

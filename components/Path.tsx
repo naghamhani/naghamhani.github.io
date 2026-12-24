@@ -49,7 +49,7 @@ const GROUPS = YEARS.map((g) => ({
 const KIND: Record<Kind, string> = {
   Award: "bg-terracotta text-white",
   Role: "bg-ink text-paper",
-  Fellowship: "bg-ochre text-[#2A1726]",
+  Fellowship: "bg-ochre text-[#24162A]",
   Education: "bg-wine text-white",
 };
 
@@ -104,7 +104,7 @@ export default function Path() {
                   {GROUPS.map((g) => (
                     <img key={g.y} src={asset(g.img)} alt="" loading="lazy" className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ${g.y === active ? "scale-100 opacity-100" : "scale-105 opacity-0"}`} />
                   ))}
-                  <span className="absolute inset-0 bg-gradient-to-t from-[#1C0E1A] via-[#1C0E1A]/20 to-transparent" aria-hidden="true" />
+                  <span className="absolute inset-0 bg-gradient-to-t from-[#21142A] via-[#21142A]/20 to-transparent" aria-hidden="true" />
                   <span key={active} className="fade-up absolute bottom-3 start-6 font-display text-[clamp(110px,13vw,200px)] font-medium italic leading-[.8] tracking-[-.06em] text-ochre">{String(active).slice(2)}<span className="text-[.32em] not-italic tracking-normal text-paper/70">’</span></span>
                 </div>
                 <p key={`l${active}`} className="fade-up mt-5 font-display text-[22px] font-medium leading-tight tracking-[-.015em]">{cur.line}</p>
@@ -120,7 +120,7 @@ export default function Path() {
                 <div className="mb-7 lg:hidden">
                   <div className="relative h-[230px] overflow-hidden rounded-[22px]">
                     <img src={asset(g.img)} alt="" loading="lazy" className="h-full w-full object-cover" />
-                    <span className="absolute inset-0 bg-gradient-to-t from-[#1C0E1A] to-transparent" aria-hidden="true" />
+                    <span className="absolute inset-0 bg-gradient-to-t from-[#21142A] to-transparent" aria-hidden="true" />
                     <span className="absolute bottom-2 start-5 font-display text-[92px] font-medium italic leading-[.8] tracking-[-.06em] text-ochre">{g.y}</span>
                   </div>
                   <p className="mt-4 font-display text-[21px] font-medium leading-tight">{g.line}</p>

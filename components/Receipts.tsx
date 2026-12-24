@@ -47,13 +47,13 @@ export default function Receipts() {
           {shown.map((c) => {
             const cover = c.cover || c.img || "";
             const items = c.set ? c.set : [{ src: c.img, cap: { en: `${c.title.en} — ${c.issuer.en}`, ar: `${c.title.ar} — ${c.issuer.ar}` } }];
-            const cls = "group relative flex w-[68vw] flex-none snap-start flex-col overflow-hidden rounded-[22px] border border-ink/10 bg-paper text-start transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_46px_-34px_rgba(42,23,38,.5)] sm:w-[300px]";
+            const cls = "group relative flex w-[68vw] flex-none snap-start flex-col overflow-hidden rounded-[22px] border border-ink/10 bg-paper text-start transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_46px_-34px_rgba(36,22,42,.45)] sm:w-[300px]";
             const body = (
               <>
                 {c.badge && <span className="absolute end-3 top-3 z-10 grid h-7 min-w-7 place-items-center rounded-full bg-terracotta px-2 font-mono text-[13px] text-white">{c.badge}</span>}
-                <span className="absolute start-3 top-3 z-10 rounded-full bg-[#1C0E1A]/70 px-2.5 py-1 font-mono text-[11px] text-white">{c.date}</span>
+                <span className="absolute start-3 top-3 z-10 rounded-full bg-[#21142A]/70 px-2.5 py-1 font-mono text-[11px] text-white">{c.date}</span>
                 {c.doc
-                  ? <span className="flex aspect-[4/3] w-full items-center justify-center bg-white font-mono text-[13px] uppercase tracking-wide text-[#5E4358]">.{c.doc}</span>
+                  ? <span className="flex aspect-[4/3] w-full items-center justify-center bg-white font-mono text-[13px] uppercase tracking-wide text-[#54425C]">.{c.doc}</span>
                   : <img src={asset(cover)} alt="" loading="lazy" className="aspect-[4/3] w-full bg-white object-contain transition duration-500 group-hover:scale-105" />}
                 <span className="flex flex-1 flex-col gap-1.5 p-5 text-[12.5px] text-ink-2">
                   <strong className="font-display text-[17px] font-medium leading-snug tracking-[-.01em] text-ink">{c.title[lang]}</strong>

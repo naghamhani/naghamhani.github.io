@@ -29,11 +29,12 @@ export default function CommandPalette() {
   const inputRef = useRef<HTMLInputElement>(null);
 
   const go = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    if (id === "top") { window.history.pushState(null, "", window.location.pathname); window.dispatchEvent(new Event("popstate")); window.scrollTo({ top: 0 }); }
+    else window.location.hash = id;
   };
 
   const commands: Command[] = useMemo(() => {
-    const navCmds: Command[] = CHAPTERS.filter((c) => c.id !== "top").map((c) => ({
+    const navCmds: Command[] = CHAPTERS.map((c) => ({
       group: "Navigate",
       label: "Go to " + c.label,
       hint: `#${c.id}`,

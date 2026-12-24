@@ -5,54 +5,56 @@
 :root {
   --ease: cubic-bezier(.2,.7,.2,1);
   /* Light theme — RGB channels so Tailwind alpha modifiers work */
-  --paper: 248 242 233;   /* #F8F2E9 linen */
-  --paper-2: 241 232 220;  /* #F1E8DC */
-  --paper-3: 231 218 203;  /* #E7DACB */
-  --ink: 42 23 38;         /* #2A1726 */
-  --ink-2: 94 67 88;       /* #5E4358 */
-  --ink-3: 142 116 136;    /* #8E7488 */
-  --ink-bg: 28 14 26;      /* #1C0E1A */
-  --ink-bg2: 42 23 38;     /* #2A1726 */
+  --paper: 251 247 243;    /* warm ivory */
+  --paper-2: 244 237 231;
+  --paper-3: 232 222 215;
+  --ink: 36 22 42;         /* aubergine */
+  --ink-2: 84 66 92;
+  --ink-3: 133 115 140;
+  --ink-bg: 33 20 42;
+  --ink-bg2: 46 29 57;
+  /* pastel tiles */
+  --blush: 250 221 228;
+  --lilac: 232 223 249;
+  --butter: 251 236 198;
+  --sage: 220 234 215;
+  --sky: 215 231 246;
 }
 
-/* Dark theme — paper/ink families invert */
+/* Dark theme — paper/ink families invert, pastels deepen */
 .dark {
   color-scheme: dark;
-  --paper: 24 12 22;       /* #180C16 */
-  --paper-2: 37 21 34;     /* #251522 */
-  --paper-3: 52 31 48;     /* #341F30 */
-  --ink: 247 237 231;      /* #F7EDE7 */
-  --ink-2: 208 188 201;    /* #D0BCC9 */
-  --ink-3: 156 131 149;    /* #9C8395 */
-  --ink-bg: 14 6 13;       /* #0E060D */
-  --ink-bg2: 20 10 18;     /* #140A12 */
+  --paper: 23 15 28;
+  --paper-2: 33 23 40;
+  --paper-3: 48 35 57;
+  --ink: 246 238 240;
+  --ink-2: 208 192 210;
+  --ink-3: 152 134 158;
+  --ink-bg: 13 8 17;
+  --ink-bg2: 26 17 32;
+  --blush: 78 36 55;
+  --lilac: 54 42 88;
+  --butter: 80 62 26;
+  --sage: 35 60 46;
+  --sky: 30 52 78;
 }
-/* Surfaces that are always dark (manifesto, work, contact, terminals…) keep
-   the light-theme tokens so their text-paper / bg-ink utilities never flip. */
+/* Surfaces that are always dark keep the light-theme tokens so their
+   text-paper / bg-ink utilities never flip. */
 .on-dark {
-  --paper: 251 245 241;
-  --paper-2: 244 233 226;
-  --paper-3: 236 219 210;
-  --ink: 42 23 38;
-  --ink-2: 94 67 88;
-  --ink-3: 142 116 136;
+  --paper: 251 247 243;
+  --paper-2: 244 237 231;
+  --paper-3: 232 222 215;
+  --ink: 36 22 42;
+  --ink-2: 84 66 92;
+  --ink-3: 133 115 140;
 }
-/* Chrome (top bar, chapter rail) sitting over a dark chapter: ink reads light */
-.over-dark { --ink: 247 237 231; --ink-2: 208 188 201; --ink-3: 176 152 168; --paper: 28 14 26; }
-.dark .grain { mix-blend-mode: soft-light; opacity: .28; }
 
 html { scroll-behavior: smooth; scroll-padding-top: 92px; overflow-x: clip; }
 body { @apply bg-paper text-ink font-sans antialiased; line-height: 1.65; overflow-x: clip; /* clip, not hidden: hidden would make body a scroll container and break position: sticky */
-  /* the cloth: a faint even-weave grid */
-  background-image: linear-gradient(rgb(var(--ink) / .035) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--ink) / .035) 1px, transparent 1px);
-  background-size: 9px 9px; transition: background-color .4s var(--ease), color .4s var(--ease); }
+  transition: background-color .4s var(--ease), color .4s var(--ease); }
 .font-arabic-root body, html[dir="rtl"] body { @apply font-arabic; }
-::selection { background: #C7295E; color: #fff; }
-:focus-visible { outline: 2.5px solid #C7295E; outline-offset: 3px; border-radius: 6px; }
-
-.grain { position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: .5; mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E"); }
-
+::selection { background: #B5326C; color: #fff; }
+:focus-visible { outline: 2.5px solid #B5326C; outline-offset: 3px; border-radius: 6px; }
 
 .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
 .reveal.in { opacity: 1; transform: none; }
@@ -64,17 +66,26 @@ body { @apply bg-paper text-ink font-sans antialiased; line-height: 1.65; overfl
 
 /* Shared page column */
 .wrap { @apply mx-auto w-full max-w-container px-5 sm:px-8 lg:px-20; }
-/* Dark cloth: same weave, light threads */
-.cloth-dark { background-color: rgb(var(--ink-bg)); background-image: linear-gradient(rgba(247,237,231,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(247,237,231,.04) 1px, transparent 1px); background-size: 9px 9px; }
-/* Running stitch: a dashed thread, horizontal or vertical */
-.stitch-rule { height: 2px; background-image: repeating-linear-gradient(90deg, currentColor 0 9px, transparent 9px 16px); border-radius: 2px; }
-.stitch-rail { width: 2px; background-image: repeating-linear-gradient(180deg, currentColor 0 9px, transparent 9px 16px); }
-/* Display type: Fraunces, set soft and tight */
-.font-display { font-optical-sizing: auto; font-variation-settings: "SOFT" 50, "WONK" 0; }
+/* Always-dark surface */
+.cloth-dark { background-color: rgb(var(--ink-bg)); }
+/* Hairline rule */
+.stitch-rule { height: 1px; background: currentColor; }
+/* Display type: Bricolage Grotesque, tight; emphasis switches to Instrument Serif italic */
+.font-display { font-optical-sizing: auto; }
+.font-display em, .font-display .italic, .font-display.italic { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -.015em; }
+/* Home board tiles */
+.tile { @apply relative isolate flex flex-col overflow-hidden rounded-[28px] p-5 sm:p-6; animation: fadeUp .7s var(--ease) both; transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+a.tile:hover { transform: translateY(-4px); box-shadow: 0 26px 44px -30px rgb(var(--ink-bg) / .55); }
+.tile-top { @apply flex items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[.16em]; }
+.tile-arrow { @apply grid h-9 w-9 flex-none place-items-center rounded-full border border-current text-[15px] transition duration-300; }
+a.tile:hover .tile-arrow { transform: rotate(45deg); background: rgb(var(--ink)); border-color: rgb(var(--ink)); color: rgb(var(--paper)); }
+/* A chapter sheet rising over the board */
+.sheet-in { animation: sheetIn .45s var(--ease) both; }
+@keyframes sheetIn { from { opacity: 0; transform: translateY(28px); } }
 .card { @apply rounded-2xl border border-ink/10 bg-paper/80 backdrop-blur-[2px]; box-shadow: 0 1px 0 rgb(var(--ink) / .04), 0 24px 48px -36px rgb(var(--ink) / .35); }
 
-/* Section-header pixel/bitmap label */
-.pixel-head { font-family: 'Silkscreen', 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .06em; line-height: 1.5; }
+/* Small label above a heading */
+.pixel-head { font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 500; text-transform: uppercase; letter-spacing: .18em; line-height: 1.5; }
 
 /* Diagonal-hatch dividers for technical sections (Ink 3 hatch) */
 .hatch { height: 30px; background-image: repeating-linear-gradient(135deg, rgb(var(--ink-3) / .55), rgb(var(--ink-3) / .55) 1.5px, transparent 1.5px, transparent 9px); }
@@ -103,13 +114,13 @@ html[dir="rtl"] .marquee-track.rev { animation-direction: normal; }
 @media (max-width: 640px){ .masonry { columns: 2; } }
 
 /* preloader — always the deepest dark regardless of theme */
-#pre { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; background: #1C0E1A; transition: opacity .6s var(--ease), visibility .6s; }
+#pre { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; background: #21142A; transition: opacity .6s var(--ease), visibility .6s; }
 #pre.done { opacity: 0; visibility: hidden; }
-#pre .mono { font-family: 'Fraunces', serif; font-weight: 600; font-size: clamp(120px,26vw,320px); color: #C7295E; line-height: 1; }
-#pre .cnt { position: absolute; bottom: 34px; inset-inline-start: 34px; color: #ECDBD2; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .2em; }
+#pre .mono { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(120px,26vw,320px); color: #B5326C; line-height: 1; }
+#pre .cnt { position: absolute; bottom: 34px; inset-inline-start: 34px; color: #FBF7F3; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .2em; }
 
 /* command palette */
-#cmdk-overlay { position: fixed; inset: 0; z-index: 120; display: flex; align-items: flex-start; justify-content: center; padding: 14vh 16px 0; background: rgba(12,6,11,.55); backdrop-filter: blur(6px); animation: cmdkIn .18s var(--ease); }
+#cmdk-overlay { position: fixed; inset: 0; z-index: 120; display: flex; align-items: flex-start; justify-content: center; padding: 14vh 16px 0; background: rgba(24,14,30,.55); backdrop-filter: blur(6px); animation: cmdkIn .18s var(--ease); }
 @keyframes cmdkIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes cmdkPop { from { opacity: 0; transform: translateY(-10px) scale(.985); } to { opacity: 1; transform: none; } }
 

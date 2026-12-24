@@ -7,17 +7,9 @@ import { asset } from "../asset";
 import { useLightbox } from "../lightbox";
 import Reveal from "./Reveal";
 import CountUp from "./CountUp";
-import Stitch from "./Stitch";
-import { tally, threeStars, type StitchFn } from "../lib/stitches";
 
 const TOOLS = [...skills.map((s) => s.replace("*", "")), ...TECH].filter((s, i, a) => a.findIndex((x) => x.toLowerCase() === s.toLowerCase()) === i);
 const STEPS = ["The gap", "The work", "The why"];
-const CHARTS: { fn: StitchFn; cols: number; rows: number; cell: number }[] = [
-  { fn: tally(36.6), cols: 20, rows: 2, cell: 7 },
-  { fn: threeStars, cols: 23, rows: 7, cell: 5 },
-  { fn: tally(87), cols: 29, rows: 3, cell: 6 },
-  { fn: tally(18), cols: 9, rows: 2, cell: 7 },
-];
 const TILE = "rounded-[26px] border border-ink/10";
 
 // Chapter 3. Who is behind the work, laid out as one board instead of a
@@ -70,9 +62,6 @@ export default function Profile() {
           <Reveal key={i} delay={i * 0.05} className={`${TILE} flex flex-col gap-2 p-6 lg:col-span-3 ${i === 1 ? "border-transparent bg-terracotta text-white" : i === 2 ? "on-dark cloth-dark border-transparent text-paper" : "bg-paper/80"}`}>
             <span className={`font-display text-[clamp(46px,5vw,72px)] font-medium leading-none tracking-[-.04em] ${i === 2 ? "text-ochre" : ""}`}><CountUp value={s.n} /></span>
             <span className={`text-[13.5px] ${i === 1 ? "text-white/85" : i === 2 ? "text-paper/70" : "text-ink-2"}`}>{s.l}</span>
-            <div className={`mt-auto pt-4 ${i === 1 ? "opacity-0" : ""}`}>
-              <Stitch fn={CHARTS[i].fn} cols={CHARTS[i].cols} rows={CHARTS[i].rows} cell={CHARTS[i].cell} order="rows" duration={1400} tone={i === 2 ? "dark" : "auto"} className="max-w-full overflow-hidden" />
-            </div>
           </Reveal>
         ))}
 

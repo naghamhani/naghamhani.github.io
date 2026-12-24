@@ -1,6 +1,6 @@
-// The site reads as nine chapters. Navigation, the chapter rail and ⌘K all use this list.
+// Home plus eight chapters. The home board, the sheets and ⌘K all use this list.
 export const CHAPTERS: { id: string; label: string }[] = [
-  { id: "top", label: "Opening" },
+  { id: "top", label: "Home" },
   { id: "work", label: "The wins" },
   { id: "about", label: "Profile" },
   { id: "experience", label: "The path" },

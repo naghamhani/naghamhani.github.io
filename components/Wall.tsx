@@ -52,10 +52,10 @@ export default function Wall() {
                   aria-label={`Open photo: ${g.en}`}
                 >
                   <img src={asset(g.src)} alt="" loading="lazy" className="h-full w-auto max-w-none transition duration-700 group-hover:scale-[1.05]" />
-                  <span className="absolute inset-x-0 bottom-0 translate-y-2 bg-gradient-to-t from-[#1C0E1A]/90 to-transparent px-4 pb-3 pt-10 text-start font-mono text-[11px] text-white opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                  <span className="absolute inset-x-0 bottom-0 translate-y-2 bg-gradient-to-t from-[#21142A]/90 to-transparent px-4 pb-3 pt-10 text-start font-mono text-[11px] text-white opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                     {g[lang]} <span className="text-ochre">· {fmtDate(g.date)}</span>
                   </span>
-                  {g.video && <span className="absolute end-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-[#1C0E1A]/70 text-sm text-white">▶</span>}
+                  {g.video && <span className="absolute end-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-[#21142A]/70 text-sm text-white">▶</span>}
                 </button>
               ))}
             </div>
@@ -85,7 +85,7 @@ export default function Wall() {
               <figure key={g.src} className="group cursor-pointer" onClick={() => open(items, i)}>
                 <div className="relative overflow-hidden rounded-xl bg-paper-2">
                   <img src={asset(g.src)} alt={g[lang]} loading="lazy" className="block w-full transition duration-700 group-hover:scale-[1.04]" />
-                  {g.video && <span className="absolute inset-0 grid place-items-center"><span className="grid h-12 w-12 place-items-center rounded-full bg-[#1C0E1A]/65 text-lg text-white">▶</span></span>}
+                  {g.video && <span className="absolute inset-0 grid place-items-center"><span className="grid h-12 w-12 place-items-center rounded-full bg-[#21142A]/65 text-lg text-white">▶</span></span>}
                 </div>
                 <figcaption className="mt-2 px-0.5 font-mono text-[11px] uppercase leading-snug tracking-[.08em] text-ink-3">{g[lang]}<span className="text-terracotta"> · {fmtDate(g.date)}</span></figcaption>
               </figure>

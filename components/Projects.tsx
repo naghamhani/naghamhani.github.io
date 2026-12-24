@@ -3,8 +3,6 @@ import { useState } from "react";
 import { useI18n } from "../i18n";
 import { projects } from "../data";
 import Reveal from "./Reveal";
-import Stitch from "./Stitch";
-import { star } from "../lib/stitches";
 
 const isAward = (c: string) => /place|🏆|🥈|🥉/i.test(c);
 const rest = projects.filter((p) => !isAward(p.cat.en));
@@ -18,7 +16,7 @@ export default function Projects() {
   const detail = (
     <>
       <div className="flex items-center gap-3">
-        <Stitch fn={star} cols={9} rows={9} cell={3.4} duration={500} tone="dark" className="flex-none" />
+        <span className="h-2.5 w-2.5 flex-none rounded-full bg-terracotta" aria-hidden="true" />
         <span className="pixel-head text-[11px] text-ochre">{p.cat[lang]}</span>
         <span className="ms-auto font-mono text-[12px] text-paper/50">{p.year}</span>
       </div>
