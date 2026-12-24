@@ -11,7 +11,7 @@ const TONES = ["bg-sun", "bg-pink", "bg-mint", "bg-grape", "bg-orange", "bg-blue
 export default function Projects() {
   const { lang } = useI18n();
   return (
-    <section id="projects" className="relative overflow-clip bg-lime py-20 lg:py-28">
+    <section id="projects" className="relative overflow-clip bg-lime-soft py-20 lg:py-28">
       <Shapes a="bg-pink" b="bg-grape" />
       <div className="wrap relative">
         <Head tag="Projects" tone="bg-pink" note="the stuff I built when nobody was handing out trophies">Beyond the podium, the builds.</Head>
@@ -19,7 +19,7 @@ export default function Projects() {
           {builds.map((p, i) => (
             <Reveal as="article" key={p.h.en} data-fx={i % 3 === 0 ? "left" : i % 3 === 2 ? "right" : undefined} delay={(i % 3) * 0.08} className={`pop lift flex flex-col bg-white p-6 ${i % 2 ? "rotate-1" : "-rotate-1"}`}>
               <div className="flex items-center justify-between">
-                <span className={`grid h-14 w-14 place-items-center rounded-2xl border-[2.5px] border-ink text-[27px] wig ${TONES[i]}`} aria-hidden="true">{EMOJI[p.cat.en] || "✨"}</span>
+                <span className={`grid h-14 w-14 place-items-center rounded-2xl border-2 border-ink text-[27px] wig ${TONES[i]}`} aria-hidden="true">{EMOJI[p.cat.en] || "✨"}</span>
                 <span className="chip">{p.cat[lang]}</span>
               </div>
               <h3 className="mt-5 font-display text-[22px] font-black leading-[1.1] tracking-[-.02em]">{p.h[lang]}</h3>

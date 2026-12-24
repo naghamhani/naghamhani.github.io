@@ -25,7 +25,7 @@ export default function Nav() {
       <span ref={bar} className="fixed inset-x-0 top-0 h-[5px] origin-left bg-pink" style={{ scale: "0 1" }} aria-hidden="true" />
       <nav className="pop-sm mx-auto flex max-w-[940px] items-center justify-between gap-2 !rounded-full bg-paper py-1.5 pe-1.5 ps-2" aria-label="Main">
         <a href="#top" className="flex items-center gap-2.5" aria-label="Nagham Alhoubani, back to top">
-          <span className="grid h-10 w-10 place-items-center rounded-full border-[2.5px] border-ink bg-pink pb-1 text-[21px] font-bold">ن</span>
+          <span className="grid h-10 w-10 place-items-center rounded-full border-2 border-ink bg-pink pb-1 text-[21px] font-bold">ن</span>
           <span className="font-display text-[16px] font-extrabold tracking-[-.01em]">Nagham</span>
         </a>
         <ul className="hidden items-center gap-1 md:flex">
@@ -35,8 +35,8 @@ export default function Nav() {
         </ul>
         <div className="flex items-center gap-1.5">
           <button onClick={() => window.dispatchEvent(new Event("cmdk:open"))} className="hidden h-10 items-center gap-1.5 rounded-full border-2 border-ink/25 px-3 font-mono text-[11.5px] transition hover:border-ink sm:inline-flex" aria-label="Search and quick actions">⌘K</button>
-          <a href="#contact" data-confetti className="inline-flex h-10 items-center rounded-full border-[2.5px] border-ink bg-ink px-4 font-display text-[14px] font-bold text-paper transition hover:bg-pink hover:text-ink">Say hi 👋</a>
-          <button onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label="Menu" className="grid h-10 w-10 place-items-center rounded-full border-[2.5px] border-ink bg-sun text-[18px] font-bold md:hidden">{open ? "✕" : "☰"}</button>
+          <a href="#contact" data-confetti className="inline-flex h-10 items-center rounded-full border-2 border-ink bg-ink px-4 font-display text-[14px] font-bold text-paper transition hover:bg-pink hover:text-ink">Say hi 👋</a>
+          <button onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label="Menu" className="grid h-10 w-10 place-items-center rounded-full border-2 border-ink bg-sun text-[18px] font-bold md:hidden">{open ? "✕" : "☰"}</button>
         </div>
       </nav>
       {open && (

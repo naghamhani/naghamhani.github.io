@@ -55,7 +55,7 @@ export default function Journey() {
   const [i, setI] = useState(0);
   const g = GROUPS[i];
   return (
-    <section id="experience" className="relative overflow-clip border-y-[2.5px] border-ink bg-blue py-20 lg:py-28">
+    <section id="experience" className="relative overflow-clip border-y-2 border-ink bg-blue-soft py-20 lg:py-28">
       <Shapes a="bg-pink" b="bg-sun" />
       <div className="wrap relative">
         <Head tag="The journey" tone="bg-lime" note="pick a year ↓">{t.experience.title[0]}{t.experience.title[1]}</Head>

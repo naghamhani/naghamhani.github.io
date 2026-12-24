@@ -18,7 +18,7 @@ export function Ticker({ words, tone = "bg-ink text-paper", rev = false }: { wor
   const COLORS = ["text-sun", "text-pink", "text-lime", "text-blue", "text-orange"];
   const row = [...words, ...words, ...words, ...words];
   return (
-    <div className={`marquee border-y-[2.5px] border-ink py-3.5 ${tone}`} aria-hidden="true">
+    <div className={`marquee border-y-2 border-ink py-3.5 ${tone}`} aria-hidden="true">
       <div className={`marquee-track ${rev ? "rev" : ""}`}>
         {row.map((w, i) => (
           <span key={i} className="flex flex-none items-center gap-6 pe-6 font-display text-[clamp(18px,2.2vw,28px)] font-black uppercase tracking-[-.01em]">
@@ -34,8 +34,8 @@ export function Ticker({ words, tone = "bg-ink text-paper", rev = false }: { wor
 export function Shapes({ a = "bg-sun", b = "bg-lime", star = "text-ink" }: { a?: string; b?: string; star?: string }) {
   return (
     <div className="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true">
-      <span data-parallax="0.22" className={`floaty absolute right-[3%] top-24 h-24 w-24 rounded-full border-[2.5px] border-ink ${a}`} />
-      <span data-parallax="-0.14" data-px="0.05" className={`absolute bottom-[18%] left-[2%] h-16 w-16 animate-spinslow rounded-2xl border-[2.5px] border-ink ${b}`} />
+      <span data-parallax="0.22" className={`floaty absolute right-[3%] top-24 h-24 w-24 rounded-full border-2 border-ink ${a}`} />
+      <span data-parallax="-0.14" data-px="0.05" className={`absolute bottom-[18%] left-[2%] h-16 w-16 animate-spinslow rounded-2xl border-2 border-ink ${b}`} />
       <span data-parallax="0.34" className={`absolute right-[9%] top-[46%] animate-spinslow font-display text-[58px] font-black leading-none ${star}`}>✦</span>
     </div>
   );

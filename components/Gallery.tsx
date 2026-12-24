@@ -33,7 +33,7 @@ export default function Gallery() {
   const shown = all ? list : list.slice(0, FIRST);
   const items = list.map(toItem);
   return (
-    <section id="gallery" className="relative overflow-clip border-y-[2.5px] border-ink bg-grape py-20 lg:py-28">
+    <section id="gallery" className="relative overflow-clip border-y-2 border-ink bg-grape-soft py-20 lg:py-28">
       <Shapes a="bg-lime" b="bg-orange" />
       <div className="wrap relative">
         <Head tag="Photos" tone="bg-orange" note="tap a photo to open it">{t.gallery.title[0]}{t.gallery.title[1]}</Head>

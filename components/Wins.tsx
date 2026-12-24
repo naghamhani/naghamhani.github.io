@@ -21,14 +21,14 @@ export default function Wins() {
   const { t, lang } = useI18n();
   const { open } = useLightbox();
   return (
-    <section id="work" className="relative overflow-clip bg-pink py-20 lg:py-28">
+    <section id="work" className="relative overflow-clip bg-pink-soft py-20 lg:py-28">
       <Shapes a="bg-sun" b="bg-blue" />
       <div className="wrap relative">
         <Head tag="The wins" tone="bg-sun" note="four podiums so far, and I am still counting">{t.work.title[0]}{t.work.title[1]}</Head>
         <div className="grid gap-x-7 gap-y-10 sm:grid-cols-2">
           {wins.map((p, i) => (
             <Reveal as="article" key={p.h.en} data-fx={i % 2 ? "right" : "left"} delay={(i % 2) * 0.08} className={`pop lift relative bg-white p-3.5 ${p.tilt}`}>
-              <span style={{ "--i": i } as React.CSSProperties} className={`absolute -right-4 -top-6 z-10 grid floaty h-[88px] w-[88px] rotate-12 place-items-center rounded-full border-[2.5px] border-ink font-display text-[27px] font-black shadow-[4px_4px_0_rgb(var(--ink))] ${p.badge}`}>{p.place}</span>
+              <span style={{ "--i": i } as React.CSSProperties} className={`absolute -right-4 -top-6 z-10 grid floaty h-[88px] w-[88px] rotate-12 place-items-center rounded-full border-2 border-ink font-display text-[27px] font-black shadow-[4px_4px_0_rgb(var(--ink))] ${p.badge}`}>{p.place}</span>
               <button type="button" onClick={() => open(wins.map((w) => ({ src: w.img, cap: w.h })), i)} className="block w-full overflow-hidden rounded-[14px] border-2 border-ink" aria-label={`Open photo: ${p.h[lang]}`}>
                 <img src={asset(p.img)} alt="" loading="lazy" className="aspect-[16/10] w-full object-cover transition duration-500 hover:scale-105" />
               </button>

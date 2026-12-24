@@ -6,10 +6,10 @@ import { asset } from "../asset";
 export default function Hero() {
   const { t } = useI18n();
   return (
-    <section id="top" className="relative overflow-hidden bg-sun pb-16 pt-28 lg:pb-24 lg:pt-36">
+    <section id="top" className="relative overflow-hidden bg-sun-soft pb-16 pt-28 lg:pb-24 lg:pt-36">
       {/* loose shapes */}
-      <span data-parallax="0.35" className="absolute -left-10 top-40 hidden h-28 w-28 animate-bob rounded-full border-[2.5px] border-ink bg-pink lg:block" aria-hidden="true" />
-      <span data-parallax="-0.25" data-px="0.12" className="absolute bottom-10 left-[44%] hidden h-14 w-14 animate-bob rounded-2xl border-[2.5px] border-ink bg-blue [--r:14deg] [animation-delay:-2s] lg:block" aria-hidden="true" />
+      <span data-parallax="0.35" className="absolute -left-10 top-40 hidden h-28 w-28 animate-bob rounded-full border-2 border-ink bg-pink lg:block" aria-hidden="true" />
+      <span data-parallax="-0.25" data-px="0.12" className="absolute bottom-10 left-[44%] hidden h-14 w-14 animate-bob rounded-2xl border-2 border-ink bg-blue [--r:14deg] [animation-delay:-2s] lg:block" aria-hidden="true" />
       <span data-parallax="0.5" className="absolute right-6 top-28 hidden animate-spinslow font-display text-[54px] font-black leading-none lg:block" aria-hidden="true">✦</span>
 
       <div className="wrap relative grid items-center gap-x-10 gap-y-14 lg:grid-cols-[1.15fr_.85fr]">
@@ -36,7 +36,7 @@ export default function Hero() {
             <figcaption className="note mt-3 text-center text-[27px]">class of 2025 🎓</figcaption>
           </figure>
           {/* turning sticker */}
-          <div style={{ "--i": 5 } as React.CSSProperties} className="enter-pop absolute -left-2 -top-9 grid h-[132px] w-[132px] place-items-center rounded-full border-[2.5px] border-ink bg-pink shadow-[5px_5px_0_rgb(var(--ink))] sm:-left-12">
+          <div style={{ "--i": 5 } as React.CSSProperties} className="enter-pop absolute -left-2 -top-9 grid h-[132px] w-[132px] place-items-center rounded-full border-2 border-ink bg-pink shadow-[5px_5px_0_rgb(var(--ink))] sm:-left-12">
             <svg viewBox="0 0 120 120" className="absolute inset-0 animate-spinslow" aria-hidden="true">
               <defs><path id="ring" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" /></defs>
               <text className="fill-ink font-display text-[12.5px] font-extrabold uppercase" letterSpacing="2.2"><textPath href="#ring">3× national winner ✦ 9XAI fellow ✦</textPath></text>

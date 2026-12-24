@@ -24,7 +24,7 @@ export default function Receipts() {
   const pick = (c: Cat) => { setFilter(c); shelf.current?.scrollTo({ left: 0 }); };
   const arrow = "grid h-12 w-12 place-items-center rounded-full border-[1.5px] border-ink text-lg transition hover:bg-ink hover:text-paper";
   return (
-    <section id="credentials" className="bg-mint py-20 lg:py-28">
+    <section id="credentials" className="bg-mint-soft py-20 lg:py-28">
       <div className="grid gap-y-10 lg:grid-cols-[minmax(0,.42fr)_minmax(0,.58fr)] lg:items-center">
         <div className="px-5 sm:px-8 lg:pe-10 lg:ps-20">
           <Reveal as="p" className="tag mb-4 -rotate-2 bg-sun">{t.credentials.kicker}</Reveal>
@@ -47,13 +47,13 @@ export default function Receipts() {
           {shown.map((c) => {
             const cover = c.cover || c.img || "";
             const items = c.set ? c.set : [{ src: c.img, cap: { en: `${c.title.en} — ${c.issuer.en}`, ar: `${c.title.ar} — ${c.issuer.ar}` } }];
-            const cls = "group relative flex w-[68vw] flex-none snap-start flex-col overflow-hidden rounded-[22px] border border-ink/10 bg-paper text-start transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_46px_-34px_rgba(23,19,15,.45)] sm:w-[300px]";
+            const cls = "group relative flex w-[68vw] flex-none snap-start flex-col overflow-hidden rounded-[22px] border border-ink/10 bg-paper text-start transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_28px_46px_-34px_rgba(30,27,46,.45)] sm:w-[300px]";
             const body = (
               <>
                 {c.badge && <span className="absolute end-3 top-3 z-10 grid h-7 min-w-7 place-items-center rounded-full bg-terracotta px-2 font-mono text-[13px] text-white">{c.badge}</span>}
-                <span className="absolute start-3 top-3 z-10 rounded-full bg-[#17130F]/70 px-2.5 py-1 font-mono text-[11px] text-white">{c.date}</span>
+                <span className="absolute start-3 top-3 z-10 rounded-full bg-[#1E1B2E]/70 px-2.5 py-1 font-mono text-[11px] text-white">{c.date}</span>
                 {c.doc
-                  ? <span className="flex aspect-[4/3] w-full items-center justify-center bg-white font-mono text-[13px] uppercase tracking-wide text-[#4A423B]">.{c.doc}</span>
+                  ? <span className="flex aspect-[4/3] w-full items-center justify-center bg-white font-mono text-[13px] uppercase tracking-wide text-[#4E4960]">.{c.doc}</span>
                   : <img src={asset(cover)} alt="" loading="lazy" className="aspect-[4/3] w-full bg-white object-contain transition duration-500 group-hover:scale-105" />}
                 <span className="flex flex-1 flex-col gap-1.5 p-5 text-[12.5px] text-ink-2">
                   <strong className="font-display text-[17px] font-medium leading-snug tracking-[-.01em] text-ink">{c.title[lang]}</strong>

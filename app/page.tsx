@@ -33,7 +33,7 @@ export default function Page() {
         <Projects />
         <Gallery />
         <Receipts />
-        <div className="border-y-[2.5px] border-ink bg-orange"><Writing /></div>
+        <div className="border-y-2 border-ink bg-orange-soft"><Writing /></div>
         <Contact />
       </main>
     </>

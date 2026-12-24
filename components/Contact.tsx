@@ -16,7 +16,7 @@ export default function Contact() {
   }, []);
   return (
     <section id="contact" className="relative overflow-hidden bg-ink pb-8 pt-20 text-paper lg:pt-28">
-      <span data-parallax="0.3" className="absolute -right-8 top-16 hidden h-32 w-32 animate-bob rounded-full border-[2.5px] border-paper bg-pink lg:block" aria-hidden="true" />
+      <span data-parallax="0.3" className="absolute -right-8 top-16 hidden h-32 w-32 animate-bob rounded-full border-2 border-paper bg-pink lg:block" aria-hidden="true" />
       <span className="absolute bottom-40 left-10 hidden animate-spinslow font-display text-[60px] font-black leading-none text-sun lg:block" aria-hidden="true">✦</span>
       <p data-px="0.35" className="pointer-events-none absolute -left-[60vw] top-6 whitespace-nowrap font-display text-[clamp(90px,16vw,230px)] font-black uppercase leading-none text-paper/[.07]" aria-hidden="true">say hi ✦ say hi ✦ say hi ✦ say hi ✦ say hi ✦ say hi</p>
       <div className="wrap relative text-center">

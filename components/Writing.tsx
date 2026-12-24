@@ -62,7 +62,7 @@ function ReadModal({ item, onClose }: { item: WritingItem | null; onClose: () =>
   }, [item, onClose]);
   if (!item) return null;
   return (
-    <div className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto bg-[rgba(23,19,15,.94)] p-[4vw] backdrop-blur-md" onClick={onClose}>
+    <div className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto bg-[rgba(30,27,46,.94)] p-[4vw] backdrop-blur-md" onClick={onClose}>
       <button onClick={onClose} aria-label={t.ui.close} className="fixed top-5 end-6 z-10 grid h-12 w-12 place-items-center rounded-full text-3xl text-white transition hover:bg-white/10">×</button>
       <article className="relative mx-auto my-[4vh] flex w-full max-w-[900px] flex-col gap-5 rounded-2xl bg-paper p-8 shadow-2xl sm:p-12" onClick={(e) => e.stopPropagation()}>
         <header className="flex flex-col gap-2 border-b border-ink/10 pb-5">

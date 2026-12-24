@@ -47,7 +47,7 @@ export default function About() {
         <div className="mt-7 grid gap-6 md:grid-cols-3">
           {t.focus.pillars.map((p, i) => (
             <Reveal key={p.h} delay={i * 0.06} className="pop lift flex flex-col bg-white p-6">
-              <span className={`grid h-16 w-16 place-items-center rounded-2xl border-[2.5px] border-ink text-[30px] wig ${PILLARS[i].tone}`} aria-hidden="true">{PILLARS[i].e}</span>
+              <span className={`grid h-16 w-16 place-items-center rounded-2xl border-2 border-ink text-[30px] wig ${PILLARS[i].tone}`} aria-hidden="true">{PILLARS[i].e}</span>
               <h4 className="mt-5 font-display text-[22px] font-black leading-tight tracking-[-.02em]">{p.h}</h4>
               <p className="mt-2.5 text-[15.5px] text-ink-2">{p.p}</p>
               <ul className="mt-auto flex flex-wrap gap-1.5 pt-5">{p.s.split(" · ").map((c) => <li key={c} className="chip">{c}</li>)}</ul>
@@ -56,7 +56,7 @@ export default function About() {
         </div>
       </div>
 
-      <div className="marquee mt-16 -rotate-1 border-y-[2.5px] border-ink bg-lime py-3" aria-label="Tools I use">
+      <div className="marquee mt-16 -rotate-1 border-y-2 border-ink bg-lime py-3" aria-label="Tools I use">
         <div className="marquee-track rev gap-3">
           {[...TECH, ...TECH].map((x, i) => <span key={i} className="flex-none rounded-full border-2 border-ink bg-paper px-4 py-1.5 font-mono text-[13px] font-medium">{x}</span>)}
         </div>
