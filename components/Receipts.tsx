@@ -39,7 +39,7 @@ export default function Receipts() {
           <div className="mt-8 hidden items-center gap-3 lg:flex">
             <button onClick={() => slide(-1)} aria-label="Earlier cards" className={arrow}>←</button>
             <button onClick={() => slide(1)} aria-label="More cards" className={arrow}>→</button>
-            <span className="ms-2 font-mono text-[12px] text-ink-3">{shown.length} cards</span>
+            <span className="ms-2 font-mono text-[12px] text-ink-3">{shown.length} cards · a series counts as one</span>
           </div>
         </div>
 

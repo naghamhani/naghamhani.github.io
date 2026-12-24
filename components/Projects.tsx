@@ -5,7 +5,8 @@ import { projects } from "../data";
 import Reveal from "./Reveal";
 
 const isAward = (c: string) => /place|🏆|🥈|🥉/i.test(c);
-const rest = projects.filter((p) => !isAward(p.cat.en));
+// The fellowship is a role, shown in The path, so it is not listed as a project.
+const rest = projects.filter((p) => !isAward(p.cat.en) && p.cat.en !== "Fellowship");
 
 // Chapter 5. An index you run a finger down: the title list on one side,
 // the chosen project opening on the other.
@@ -31,7 +32,7 @@ export default function Projects() {
     <section id="projects" className="wrap py-20 lg:py-32">
       <div className="mb-10 flex flex-wrap items-end justify-between gap-x-10 gap-y-4 lg:mb-14">
         <Reveal as="h2" className="max-w-[15ch] font-display text-[clamp(34px,5.2vw,78px)] font-medium leading-[.98] tracking-[-.035em]">Beyond the podium, <em className="italic text-terracotta">the builds.</em></Reveal>
-        <Reveal as="p" delay={0.06} className="pixel-head text-[11px] text-ink-3">05 · {rest.length} more projects</Reveal>
+        <Reveal as="p" delay={0.06} className="pixel-head text-[11px] text-ink-3">05 · {rest.length} projects</Reveal>
       </div>
       <div className="grid gap-x-14 lg:grid-cols-[1.05fr_.95fr]">
         <ol>
