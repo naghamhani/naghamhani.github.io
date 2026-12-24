@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from "react";
+import { createContext, useContext, useState, useEffect, useCallback, useRef, type ReactNode, type TouchEvent } from "react";
 import { useI18n } from "./i18n";
 import { asset } from "./asset";
 import type { LightboxItem } from "./types";
@@ -50,16 +50,32 @@ function Modal({ state, close, move }: ModalProps) {
     window.addEventListener("keydown", onKey);
     return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", onKey); };
   }, [state.open, close, move]);
+  // Swipe left/right to change photo on touch screens.
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  const onTouchStart = (e: TouchEvent) => {
+    // Leave the video's own controls (scrubbing) alone.
+    if ((e.target as HTMLElement).tagName === "VIDEO" || e.touches.length !== 1) { touch.current = null; return; }
+    touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  };
+  const onTouchEnd = (e: TouchEvent) => {
+    const start = touch.current;
+    touch.current = null;
+    if (!start || state.items.length < 2) return;
+    const dx = e.changedTouches[0].clientX - start.x;
+    const dy = e.changedTouches[0].clientY - start.y;
+    if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    move(dx < 0 ? 1 : -1);
+  };
   if (!state.open) return null;
   const item: LightboxItem = state.items[state.i] || {};
   const cap = typeof item.cap === "object" ? item.cap[lang] : item.cap;
   const fmtDate = (d?: string) => { if (!d) return ""; const [y, m] = d.split("-"); return new Date(+y, +m - 1).toLocaleString("en", { month: "long", year: "numeric" }); };
   return (
-    <div className="on-dark fixed inset-0 z-[100] flex items-center justify-center p-[5vw] bg-[rgba(26,12,23,.93)] backdrop-blur-md" onClick={close}>
+    <div className="on-dark fixed inset-0 z-[100] flex items-center justify-center p-[5vw] bg-[rgba(26,12,23,.93)] backdrop-blur-md" onClick={close} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
       <button onClick={close} aria-label={t.ui.close} className="absolute top-5 end-6 grid h-12 w-12 place-items-center rounded-full text-3xl text-white transition hover:bg-white/10">×</button>
       {state.items.length > 1 && (<>
-        <button onClick={(e) => { e.stopPropagation(); move(-1); }} aria-label={t.ui.prev} className="absolute start-[3vw] top-1/2 grid h-14 w-14 -translate-y-1/2 place-items-center rounded-full text-4xl text-white/80 transition hover:bg-white/10 hover:text-white">‹</button>
-        <button onClick={(e) => { e.stopPropagation(); move(1); }} aria-label={t.ui.next} className="absolute end-[3vw] top-1/2 grid h-14 w-14 -translate-y-1/2 place-items-center rounded-full text-4xl text-white/80 transition hover:bg-white/10 hover:text-white">›</button>
+        <button onClick={(e) => { e.stopPropagation(); move(-1); }} aria-label={t.ui.prev} className="absolute start-[3vw] z-10 grid h-14 w-14 max-sm:bottom-4 sm:top-1/2 sm:-translate-y-1/2 place-items-center rounded-full text-4xl text-white/80 transition hover:bg-white/10 hover:text-white">‹</button>
+        <button onClick={(e) => { e.stopPropagation(); move(1); }} aria-label={t.ui.next} className="absolute end-[3vw] z-10 grid h-14 w-14 max-sm:bottom-4 sm:top-1/2 sm:-translate-y-1/2 place-items-center rounded-full text-4xl text-white/80 transition hover:bg-white/10 hover:text-white">›</button>
       </>)}
       <figure className="flex max-h-[88vh] max-w-[min(1000px,92vw)] flex-col gap-3" onClick={(e) => e.stopPropagation()}>
         {item.video

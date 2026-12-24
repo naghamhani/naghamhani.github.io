@@ -66,10 +66,18 @@ export default function Nav() {
           </button>
         </div>
       </div>
-      <div className={`fixed inset-0 -z-10 flex flex-col justify-center gap-1.5 overflow-y-auto bg-paper px-8 py-24 transition-transform duration-500 lg:hidden ${open ? "translate-y-0" : "-translate-y-full"}`}>
+      <div className={`fixed inset-0 -z-10 flex flex-col justify-center gap-1.5 overflow-y-auto bg-paper px-8 pb-6 pt-24 transition-transform duration-500 lg:hidden ${open ? "translate-y-0" : "-translate-y-full"}`}>
         {NAV.map((id) => (
           <a key={id} href={`#${id}`} onClick={() => { setOpen(false); replay(id); }} className="flex-none border-b border-ink/10 py-1.5 font-display text-[28px] font-medium tracking-[-.02em] hover:text-terracotta sm:py-2 sm:text-4xl">{(t.nav as Record<string, string>)[id]}</a>
         ))}
+        <button
+          type="button"
+          onClick={() => { setOpen(false); setTimeout(() => window.dispatchEvent(new Event("cmdk:open")), 120); }}
+          className="mt-4 flex min-h-12 flex-none items-center justify-between gap-3 rounded-xl border-[1.5px] border-ink/25 px-4 text-start font-mono text-[13px] text-ink-2 transition hover:border-terracotta hover:text-terracotta"
+        >
+          <span>Search &amp; quick actions</span>
+          <span aria-hidden="true" className="text-terracotta">⌕</span>
+        </button>
       </div>
     </header>
   );
